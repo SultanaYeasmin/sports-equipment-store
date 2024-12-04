@@ -1,0 +1,73 @@
+import React from 'react';
+import { createBrowserRouter } from 'react-router-dom';
+import Layout from '../layout/Layout';
+import ErrorPage from '../pages/ErrorPage';
+import Home from '../pages/Home';
+import Login from '../pages/Login';
+import Register from '../pages/Register';
+import AddEquipment from '../pages/AddEquipment';
+import Update from '../pages/Update';
+import Details from '../pages/Details';
+import MyEquipmentList from '../pages/MyEquipmentList';
+
+const router = createBrowserRouter([
+{
+path: "/",
+element: <Layout/>,
+errorElement: <ErrorPage></ErrorPage>,
+children: [
+  {
+    path: '/',
+    element: <Home></Home>
+  },
+  {
+    path: '/login',
+    element: <Login/>
+  },
+  {
+    path: '/register',
+    element: <Register/>
+  },
+  {
+    path: '/addEquipment',
+    element: <AddEquipment/>
+  },
+  {
+    path: '/allEquipment',
+    element: <Home></Home>
+  },
+  {
+    path: '/update/:id',
+    element: <Update/>
+  },
+  
+  {
+    path: '/details/:id',
+    element: <Details/>
+  },
+  {
+    path: '/myEquipmentList',
+    element: <MyEquipmentList/>
+  },
+
+
+
+
+
+
+]
+
+
+
+
+}
+
+
+
+
+
+
+
+
+])
+export default router;
