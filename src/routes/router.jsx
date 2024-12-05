@@ -4,11 +4,12 @@ import Layout from '../layout/Layout';
 import ErrorPage from '../pages/ErrorPage';
 import Home from '../pages/Home';
 import Login from '../pages/Login';
-import Register from '../pages/Register';
+// import Register from '../pages/Register';
 import AddEquipment from '../pages/AddEquipment';
 import Update from '../pages/Update';
 import Details from '../pages/Details';
 import MyEquipmentList from '../pages/MyEquipmentList';
+// import PrivateRoute from './PrivateRoute';
 
 const router = createBrowserRouter([
 {
@@ -26,11 +27,12 @@ children: [
   },
   {
     path: '/register',
-    element: <Register/>
+    element: <div>register</div>
+    // element: <Register/>
   },
   {
     path: '/addEquipment',
-    element: <AddEquipment/>
+    element:<AddEquipment/>
   },
   {
     path: '/allEquipment',
@@ -41,19 +43,14 @@ children: [
     element: <Update/>
   },
   
-  {
-    path: '/details/:id',
-    element: <Details/>
-  },
-  {
-    path: '/myEquipmentList',
-    element: <MyEquipmentList/>
-  },
-
-
-
-
-
+  // {
+  //   path: '/details/:id',
+  //   element:<PrivateRoute><Details/></PrivateRoute>
+  // },
+  // {
+  //   path: '/myEquipmentList',
+  //   element: <PrivateRoute><MyEquipmentList/></PrivateRoute>
+  // },
 
 ]
 

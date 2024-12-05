@@ -1,10 +1,166 @@
 import React from 'react';
 
 const AddEquipment = () => {
+
+    const handleSubmit = e => {
+        e.preventDefault();
+        const form = e.target;
+        const photo = form.photoUrl.value;
+        const itemName = form.itemName.value;
+        const categoryName = form.categoryName.value;
+        const price = form.price.value;
+        const time = form.time.value;
+        const stockQuantity = form.stockQuantity.value;
+        const userEmail = form.userEmail.value;
+        const userName = form.userName.value;
+        const description = form.description.value;
+        const customization = form.customization.value;
+
+        const newProduct = {photo, itemName, categoryName,price, time, stockQuantity, userEmail, userName, description, customization}
+       
+        console.log(newProduct);
+        
+        fetch("",)
+
+
+
+
+      
+    }
+
+
     return (
         <div>
-            AddEquipment
-            AddEquipment
+            <div className="hero bg-base-200">
+                <div className="hero-content flex-col">
+                    <div className="text-center">
+                        <h1 className="text-xl font-bold">Add Equipment!</h1>
+
+                    </div>
+                    <div className="card bg-base-100 w-full max-w-xl shrink-0 shadow-2xl">
+                        <form className="card-body" onSubmit={handleSubmit}>
+                            {/* first row */}
+                            <div className="flex gap-5">
+                                <div className="form-control">
+                                    <label className="label">
+                                        <span className="label-text">Image</span>
+                                    </label>
+                                    <input name="photoUrl" type="url" placeholder="photoUrl" className="input input-bordered" required />
+                                </div>
+                                <div className="form-control">
+                                    <label className="label">
+                                        <span className="label-text">Item Name</span>
+                                    </label>
+                                    <input name="itemName" type="text" placeholder="Item Name" className="input input-bordered" required />
+
+                                </div>
+                            </div>
+
+                            {/* second row */}
+                            <div className="flex gap-5">
+                                <div className="form-control">
+                                    <label className="label">
+                                        <span className="label-text">Category Name</span>
+                                    </label>
+                                    <input type="text" name='categoryName'
+                                        placeholder="Category Name" className="input input-bordered" required />
+                                </div>
+                                <div className="form-control">
+                                    <label className="label">
+                                        <span className="label-text">Price</span>
+                                    </label>
+                                    <input name='price' type="number" placeholder="Price" className="input input-bordered" required />
+
+                                </div>
+                            </div>
+
+                            {/* third row */}
+                            <div className="flex gap-5">
+                                <div className="form-control">
+                                    <label className="label">
+                                        <span className="label-text">
+                                            Processing Time
+                                        </span>
+                                    </label>
+                                    <input name='time'
+                                        type="text" placeholder="Processing Time" className="input input-bordered" required />
+
+                                </div>
+
+                                <div className="form-control">
+                                    <label className="label">
+                                        <span className="label-text">Stock Status</span>
+                                    </label>
+                                    <input name="stockQuantity"
+                                        type="text" placeholder="Stock Status" className="input input-bordered" required />
+
+                                </div>
+                            </div>
+                            {/* fourth row */}
+                            <div className="">
+                                <div className="form-control">
+                                    <label className="label">
+                                        <span className="label-text">Description</span>
+                                    </label>
+                                    <textarea
+                                        name='description'
+                                        placeholder="Description"
+                                        className="textarea textarea-bordered textarea-lg  w-full "></textarea>
+                                </div>
+                            </div>
+                            <div className="">
+                                <div className="form-control">
+                                    <label className="label">
+                                        <span className="label-text"> Customization</span>
+                                    </label>
+                                    <textarea
+                                        name='customization'
+                                        placeholder="Customization"
+                                        className="textarea textarea-bordered textarea-lg  w-full "></textarea>
+                                </div>
+                            </div>
+                            {/* fifth row */}
+                            <div className="">
+
+                                <div className="form-control">
+                                    <label className="label">
+                                        <span className="label-text">
+                                            Rating
+                                        </span>
+                                    </label>
+                                    <input name='rating'
+                                     type="text" placeholder="Rating" className="input input-bordered" required />
+                                </div>
+                            </div>
+
+                            {/* sixth row */}
+                            <div className="flex gap-5">
+                                <div className="form-control">
+                                    <label className="label">
+                                        <span className="label-text">User Email</span>
+                                    </label>
+                                    <input name='userEmail'
+                                     type="email" placeholder="User Email" className="input input-bordered" required />
+                                </div>
+                                <div className="form-control">
+                                    <label className="label">
+                                        <span className="label-text">User Name</span>
+                                    </label>
+                                    <input name='userName'
+                                     type="text" placeholder="User Name" className="input input-bordered" required />
+
+                                </div>
+                            </div>
+
+
+                            <div className="form-control mt-6">
+                                <input type="submit" value="Add Equipment" className="btn btn-primary" />
+                              
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
         </div>
     );
 };
