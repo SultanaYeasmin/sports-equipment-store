@@ -1,4 +1,5 @@
 import React from 'react';
+import Swal from 'sweetalert2';
 
 const AddEquipment = () => {
 
@@ -16,12 +17,30 @@ const AddEquipment = () => {
         const description = form.description.value;
         const customization = form.customization.value;
 
-        const newProduct = {photo, itemName, categoryName,price, time, stockQuantity, userEmail, userName, description, customization}
+        const newProduct = {photo, itemName, categoryName,price, time, stockQuantity, userEmail, userName, description, customization, rating}
        
         console.log(newProduct);
         
-        fetch("",)
-
+        fetch("http://localhost:5000/equipments", {
+            method:'POST',
+            headers: {
+                'content-type': 'application/json'
+            },
+            body: JSON.stringify(newProduct)
+        })
+        .then(res => res.json())
+        .then(data => {
+            const insertedId = data.insertedId;
+            if(insertedId){
+                Swal.fire({
+                    title: "Good job!",
+                    text: "You have added new equipment!",
+                    icon: "success"
+                  });
+            }
+            // console.log(insertedId)
+            form.reset();
+    })
 
 
 
@@ -69,7 +88,7 @@ const AddEquipment = () => {
                                     <label className="label">
                                         <span className="label-text">Price</span>
                                     </label>
-                                    <input name='price' type="number" placeholder="Price" className="input input-bordered" required />
+                                    <input name='price' type="text" placeholder="Price" className="input input-bordered" required />
 
                                 </div>
                             </div>

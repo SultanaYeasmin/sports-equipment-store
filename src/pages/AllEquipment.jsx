@@ -1,0 +1,86 @@
+import { useLoaderData } from "react-router-dom";
+// import Equipment from "../components/Equipment";
+import { Link } from "react-router-dom";
+
+const AllEquipment = () => {
+    const equipments = useLoaderData();
+    console.log(equipments)
+
+    return (
+        <div>
+            <div className="overflow-x-auto">
+                <table className="table table-xs">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Name</th>
+                            <th>Category Name</th>
+                            <th>Price (USD)</th>
+                            <th>Rating</th>
+                            <th>Details</th>
+                          
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {
+                            equipments.map((equipment, idx) =>
+                                //  <Equipment key={idx} equipment={equipment}></Equipment>
+
+                                <tr>
+                                    <th>{idx + 1}</th>
+                                    <td>{equipment.itemName}</td>
+                                    <td>{equipment.categoryName}</td>
+                                    <td>{equipment.price}</td>
+                                    <td>{equipment.rating}
+
+                                        <div className="rating rating-xs rating-half">
+                                            <div className="rating rating-xs rating-half">
+                                                <input type="radio" name="rating-10" className="rating-hidden" />
+                                                <input type="radio" name="rating-10" className="mask mask-star-2 mask-half-1 bg-green-500" />
+                                                <input type="radio" name="rating-10" className="mask mask-star-2 mask-half-2 bg-green-500" />
+                                                <input
+                                                    type="radio"
+                                                    name="rating-10"
+                                                    className="mask mask-star-2 mask-half-1 bg-green-500"
+                                                     />
+                                                <input type="radio" name="rating-10" className="mask mask-star-2 mask-half-2 bg-green-500" />
+                                                <input type="radio" name="rating-10" className="mask mask-star-2 mask-half-1 bg-green-500" />
+                                                <input type="radio" name="rating-10" className="mask mask-star-2 mask-half-2 bg-green-500" />
+                                                <input type="radio" name="rating-10" className="mask mask-star-2 mask-half-1 bg-green-500" />
+                                                <input type="radio" name="rating-10" className="mask mask-star-2 mask-half-2 bg-green-500" />
+                                                <input type="radio" name="rating-10" className="mask mask-star-2 mask-half-1 bg-green-500"  />
+                                                <input type="radio" name="rating-10" className="mask mask-star-2 mask-half-2 bg-green-500" defaultChecked />
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <Link to={`/details/${equipment._id}`}>
+                                        <button className="btn text-slate-500 text-xs btn-outline btn-sm">View details</button>
+                                        </Link></td>
+                                </tr>
+
+
+                            )
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    );
+};
+
+export default AllEquipment;
+
+// image: "https://i.ibb.co.com/VphdZYG/Pro-Cricket-Bat.jpg",
+// itemName: "Pro Cricket Bat",
+// categoryName: "Sports Equipment",
+// description: "High-quality cricket bat designed for professional-level performance.",
+// price: 120.99,
+// rating: 4.8,
+// customization: "Extra grip, Hit paper included",
+// processingTime: "3-5 business days",
+// stockStatus: 25,
+// userEmail: "john.doe@example.com",
+// userName: "John Doe"
+// },

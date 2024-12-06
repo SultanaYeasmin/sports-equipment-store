@@ -9,6 +9,7 @@ import AddEquipment from '../pages/AddEquipment';
 import Update from '../pages/Update';
 import Details from '../pages/Details';
 import MyEquipmentList from '../pages/MyEquipmentList';
+import AllEquipment from '../pages/AllEquipment';
 // import PrivateRoute from './PrivateRoute';
 
 const router = createBrowserRouter([
@@ -36,17 +37,19 @@ children: [
   },
   {
     path: '/allEquipment',
-    element: <Home></Home>
+    element: <AllEquipment/>,
+    loader: () => fetch('http://localhost:5000/equipments')
   },
   {
     path: '/update/:id',
     element: <Update/>
   },
   
-  // {
-  //   path: '/details/:id',
-  //   element:<PrivateRoute><Details/></PrivateRoute>
-  // },
+  {
+    path: '/details/:id',
+    element:<Details/>
+    // element:<PrivateRoute><Details/></PrivateRoute>
+  },
   // {
   //   path: '/myEquipmentList',
   //   element: <PrivateRoute><MyEquipmentList/></PrivateRoute>
