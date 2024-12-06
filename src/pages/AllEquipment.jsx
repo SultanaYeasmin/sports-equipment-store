@@ -8,17 +8,19 @@ const AllEquipment = () => {
 
     return (
         <div>
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto my-20">
                 <table className="table table-xs">
                     <thead>
                         <tr>
                             <th></th>
                             <th>Name</th>
                             <th>Category Name</th>
+                            <th>Sample</th>
+                            <th>Stock Available</th>
                             <th>Price (USD)</th>
                             <th>Rating</th>
                             <th>Details</th>
-                          
+
                         </tr>
                     </thead>
                     <tbody>
@@ -26,10 +28,12 @@ const AllEquipment = () => {
                             equipments.map((equipment, idx) =>
                                 //  <Equipment key={idx} equipment={equipment}></Equipment>
 
-                                <tr>
+                                <tr key={equipment._id}>
                                     <th>{idx + 1}</th>
                                     <td>{equipment.itemName}</td>
                                     <td>{equipment.categoryName}</td>
+                                    <td><img src={equipment.photo} alt="" className="w-10 h-8 rounded-md" /></td>
+                                    <td>{(equipment.stockQuantity > 0) ? "yes" : "no"}</td>
                                     <td>{equipment.price}</td>
                                     <td>{equipment.rating}
 
@@ -42,20 +46,20 @@ const AllEquipment = () => {
                                                     type="radio"
                                                     name="rating-10"
                                                     className="mask mask-star-2 mask-half-1 bg-green-500"
-                                                     />
+                                                />
                                                 <input type="radio" name="rating-10" className="mask mask-star-2 mask-half-2 bg-green-500" />
                                                 <input type="radio" name="rating-10" className="mask mask-star-2 mask-half-1 bg-green-500" />
                                                 <input type="radio" name="rating-10" className="mask mask-star-2 mask-half-2 bg-green-500" />
                                                 <input type="radio" name="rating-10" className="mask mask-star-2 mask-half-1 bg-green-500" />
                                                 <input type="radio" name="rating-10" className="mask mask-star-2 mask-half-2 bg-green-500" />
-                                                <input type="radio" name="rating-10" className="mask mask-star-2 mask-half-1 bg-green-500"  />
+                                                <input type="radio" name="rating-10" className="mask mask-star-2 mask-half-1 bg-green-500" />
                                                 <input type="radio" name="rating-10" className="mask mask-star-2 mask-half-2 bg-green-500" defaultChecked />
                                             </div>
                                         </div>
                                     </td>
                                     <td>
                                         <Link to={`/details/${equipment._id}`}>
-                                        <button className="btn text-slate-500 text-xs btn-outline btn-sm">View details</button>
+                                            <button className="btn text-slate-500 text-xs btn-outline btn-sm">View details</button>
                                         </Link></td>
                                 </tr>
 

@@ -13,54 +13,56 @@ import AllEquipment from '../pages/AllEquipment';
 // import PrivateRoute from './PrivateRoute';
 
 const router = createBrowserRouter([
-{
-path: "/",
-element: <Layout/>,
-errorElement: <ErrorPage></ErrorPage>,
-children: [
   {
-    path: '/',
-    element: <Home></Home>
-  },
-  {
-    path: '/login',
-    element: <Login/>
-  },
-  {
-    path: '/register',
-    element: <div>register</div>
-    // element: <Register/>
-  },
-  {
-    path: '/addEquipment',
-    element:<AddEquipment/>
-  },
-  {
-    path: '/allEquipment',
-    element: <AllEquipment/>,
-    loader: () => fetch('http://localhost:5000/equipments')
-  },
-  {
-    path: '/update/:id',
-    element: <Update/>
-  },
-  
-  {
-    path: '/details/:id',
-    element:<Details/>
-    // element:<PrivateRoute><Details/></PrivateRoute>
-  },
-  // {
-  //   path: '/myEquipmentList',
-  //   element: <PrivateRoute><MyEquipmentList/></PrivateRoute>
-  // },
+    path: "/",
+    element: <Layout />,
+    errorElement: <ErrorPage></ErrorPage>,
+    children: [
+      {
+        path: '/',
+        element: <Home></Home>
+      },
+      {
+        path: '/login',
+        element: <Login />
+      },
+      {
+        path: '/register',
+        element: <div>register</div>
+        // element: <Register/>
+      },
+      {
+        path: '/addEquipment',
+        element: <AddEquipment />
+      },
+      {
+        path: '/allEquipment',
+        element: <AllEquipment />,
+        loader: () => fetch('http://localhost:5000/equipments')
+      },
+      {
+        path: '/update/:id',
+        element: <Update />,
+        loader: ({ params }) => fetch(`http://localhost:5000/equipments/${params.id}`)
+      },
 
-]
+      {
+        path: '/details/:id',
+        element: <Details />,
+        // element:<PrivateRoute><Details/></PrivateRoute>
+        loader: ({ params }) => fetch(`http://localhost:5000/equipments/${params.id}`)
+      },
+      // {
+      //   path: '/myEquipmentList',
+      //   element: <PrivateRoute><MyEquipmentList/></PrivateRoute>
+      // },
+
+    ]
 
 
 
 
-}
+  }
 
 
 
