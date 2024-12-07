@@ -15,7 +15,7 @@ const Login = () => {
     const location = useLocation();
 
 const navigate = useNavigate();
-    const { userLogin, signInWithGoogle, setUser, user } = useContext(AuthContext);
+    const { userLogin, signInWithGoogle, setUser} = useContext(AuthContext);
     const [showPass, setShowPass] = useState(false);
 
     const handleSignIn = (event) => {
@@ -34,7 +34,7 @@ const navigate = useNavigate();
                 const signedInUser = userCredential.user;
                 setUser(signedInUser);
                 console.log(signedInUser);
-                navigate(location?.state ? "location.state": "/")
+                navigate((location?.state) ? "location.state" : "/")
                 Swal.fire({
                     title: "Wow!",
                     text: "You r logged-in successfully!",
@@ -46,7 +46,8 @@ const navigate = useNavigate();
             .catch((error) => {
                 const errorCode = error.code;
                 const errorMessage = error.message;
-                console.log(errorCode, errorMessage);
+                console.log(errorCode);
+                console.log(errorMessage);
                 Swal.fire({
 
                     icon: "error",
@@ -63,6 +64,7 @@ const navigate = useNavigate();
             .then((result) => {
 
                 const user = result.user;
+                console.log(user)
                 setUser(user);
                 Swal.fire({
                     title: "Wow!",
@@ -94,7 +96,7 @@ const navigate = useNavigate();
         <div>
             <Helmet><title>Login | EquiSports</title></Helmet>
 
-            <div className="hero bg-base-200 min-h-screen">
+            <div className="hero bg-base-200">
                 <div className="hero-content flex-col">
                     <div className="text-center">
                         <h1 className="text-xl font-bold">Login!</h1>
@@ -131,7 +133,7 @@ const navigate = useNavigate();
                             <div className='flex mt-5'>
                                 <p>Not yet signed up?</p>
                                 <Link to="/register">
-                                    <button className='btn btn-sm block btn-outline btn-primary'> Register</button>
+                                    <button className='btn btn-sm block btn-outline btn-primary'>Register</button>
                                 </Link>
                             </div>
                             <div className="flex gap-5">

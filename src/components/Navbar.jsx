@@ -1,9 +1,18 @@
-import React from 'react';
-import { NavLink } from 'react-router-dom';
+import React, { useContext } from 'react';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { AuthContext } from '../provider/AuthProvider';
+import './Navbar.css'
+
 
 const Navbar = () => {
+  const { logOut, user } = useContext(AuthContext);
+  console.log(user)
+  const { photoURL, displayName } = user || {};
+  console.log(photoURL, displayName);
+  console.log(user)
+
   return (
-    <div className=''>
+    <div>
       <div className="navbar bg-base-100">
         <div className="navbar-start">
           <div className="dropdown">
@@ -24,28 +33,63 @@ const Navbar = () => {
             <ul
               tabIndex={0}
               className="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow">
-              <NavLink to='/'><li><a>Home</a></li></NavLink>
-              <NavLink to="/allEquipment"><li><a>All Sports Equipment</a></li></NavLink>
-              <NavLink to="/addEquipment"><li><a>Add Equipment</a></li></NavLink>
-              <NavLink to="/myEquipmentList"><li><a>My Equipment List</a></li></NavLink>
-              <NavLink to="/register"><li><a>Register</a></li></NavLink>
-              <NavLink to="/login"><li><a>Login</a></li></NavLink>
+              <NavLink to='/'><li>Home</li></NavLink>
+              <NavLink to="/allEquipment"><li>All Sports Equipment</li></NavLink>
+              {
+                user && <>
+                  <NavLink to="/addEquipment" className='mx-5'><li>Add Equipment</li></NavLink>
+                </>
+              }
+              {
+                user && <>
+                  <NavLink to="/myEquipmentList"><li>My Equipment List</li></NavLink>
+                </>
+              }
+              {/* <NavLink to="/register"><li>Register</li></NavLink>
+              <NavLink to="/login"><li>Login</li></NavLink> */}
             </ul>
           </div>
-          <a className="btn btn-ghost text-xl">EquiSports</a>
+          <a className="btn btn-ghost text-xl">EquiSports </a>
         </div>
         <div className="navbar-center hidden lg:flex">
           <ul className="menu menu-horizontal px-1">
-            <NavLink to='/'><li><a>Home</a></li></NavLink>
-            <NavLink to="/allEquipment"><li><a>All Sports Equipment</a></li></NavLink>
-            <NavLink to="/addEquipment"><li><a>Add Equipment</a></li></NavLink>
-            <NavLink to="/myEquipmentList"><li><a>My Equipment List</a></li></NavLink>
-            <NavLink to="/register"><li><a>Register</a></li></NavLink>
-            <NavLink to="/login"><li><a>Login</a></li></NavLink>
+            <NavLink to='/'><li className='mx-5'>Home</li></NavLink>
+
+            <NavLink to="/allEquipment"><li>All Sports Equipment</li></NavLink>
+            {
+              user && <>
+                <NavLink to="/addEquipment" className='mx-5'><li>Add Equipment</li></NavLink>
+              </>
+            }
+            {
+              user && <>
+                <NavLink to="/myEquipmentList"><li>My Equipment List</li></NavLink>
+              </>
+            }
           </ul>
+
         </div>
         <div className="navbar-end">
-          <a className="btn">Button</a>
+          {
+            (user) ? <>
+              <div className="flex items-center gap-10">
+                <div className="container relative">
+                  <img className="rounded-full w-12 h-12" src={photoURL} />
+                  <div className="overlay">{displayName}</div>
+                </div>
+                <Link to="/"> 
+                 <button onClick={logOut}
+                 className="p-0 w-20 btn btn-outline">Log Out</button>
+                 </Link>
+              </div>
+            </>
+              :
+              <>
+                <NavLink to="/register" className='mx-5 btn btn-outline btn-sm btn-info'>Register</NavLink>
+                <NavLink to="/login" className='btn btn-outline btn-sm btn-info'>Login</NavLink>
+              </>
+          }
+
         </div>
       </div>
     </div>
