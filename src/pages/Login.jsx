@@ -1,62 +1,100 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
-import React, { useContext, useState } from 'react';
+import { useContext, useState} from 'react';
+import { useLocation } from 'react-router'
 import { AuthContext } from '../provider/AuthProvider';
 import Swal from 'sweetalert2';
-import { Helmet } from 'react-helmet-async';
+import { FaGoogle } from "react-icons/fa";
 import { IoMdEye } from 'react-icons/io';
 import { RiEyeCloseLine } from 'react-icons/ri';
 import { Link } from 'react-router-dom';
-
+import { useNavigate } from "react-router";
 
 
 const Login = () => {
+    const location = useLocation();
 
-    const { userLogin, logOut, user, setUser, signInWithGoogle} = useContext(AuthContext);
+const navigate = useNavigate();
+    const { userLogin, signInWithGoogle, setUser, user } = useContext(AuthContext);
     const [showPass, setShowPass] = useState(false);
 
     const handleSignIn = (event) => {
         event.preventDefault();
 
         const form = event.target;
-              const email = form.email.value;
-                const password = form.password.value;
+        const email = form.email.value;
+        const password = form.password.value;
 
-        const newUser = { email,password }
-        console.log(newUser);
-    
-        createNewUser(email, password)
-            .then((result) => {
-                // Signed up 
-                const user = result.user;
-                setUser(user);
-                console.log(user);
+        const signinUserIntro = { email, password }
+        console.log(signinUserIntro);
 
+        userLogin(email, password)
+            .then((userCredential) => {
+                // Signed in 
+                const signedInUser = userCredential.user;
+                setUser(signedInUser);
+                console.log(signedInUser);
+                navigate(location?.state ? "location.state": "/")
                 Swal.fire({
                     title: "Wow!",
-                    text: "Your account is signed up successfully!",
+                    text: "You r logged-in successfully!",
                     icon: "success"
                 });
-
+              
 
             })
             .catch((error) => {
                 const errorCode = error.code;
                 const errorMessage = error.message;
                 console.log(errorCode, errorMessage);
+                Swal.fire({
+
+                    icon: "error",
+                    title: "Oops...",
+                    text: "Please check email/password!",
+
+                });
 
             });
     }
 
+    const handleGoogleSignIn = () => {
+        signInWithGoogle()
+            .then((result) => {
 
+                const user = result.user;
+                setUser(user);
+                Swal.fire({
+                    title: "Wow!",
+                    text: "Your google account is signed in successfully!",
+                    icon: "success"
+                });
+
+            }).catch((error) => {
+                // Handle Errors here.
+                const errorCode = error.code;
+                const errorMessage = error.message;
+                // The email of the user's account used.
+               console.log(errorCode, errorMessage)
+                Swal.fire({
+                    icon: "error",
+                    title: "Oops...",
+                    text: "Please check Password!",
+
+                });
+                // ...
+            });
+
+    }
 
 
 
 
     return (
         <div>
-              <Helmet> <title>Login | EquiSports</title></Helmet>
-              <div className="hero bg-base-200 min-h-screen">
+            <Helmet><title>Login | EquiSports</title></Helmet>
+
+            <div className="hero bg-base-200 min-h-screen">
                 <div className="hero-content flex-col">
                     <div className="text-center">
                         <h1 className="text-xl font-bold">Login!</h1>
@@ -64,14 +102,14 @@ const Login = () => {
                     </div>
                     <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
                         <form onSubmit={handleSignIn} className="card-body">
-                           
+
                             <div className="form-control">
                                 <label className="label">
                                     <span className="label-text">Email</span>
                                 </label>
                                 <input type="email" name="email" placeholder="email" className="input input-bordered" required />
                             </div>
-                          
+
                             <div className="form-control relative">
                                 <label className="label">
                                     <span className="label-text">Password</span>
@@ -92,22 +130,22 @@ const Login = () => {
                             </div>
                             <div className='flex mt-5'>
                                 <p>Not yet signed up?</p>
-                               <Link to="/register"> 
-                               <button className='btn btn-sm block btn-outline btn-primary'> Register</button>
-                               </Link>
+                                <Link to="/register">
+                                    <button className='btn btn-sm block btn-outline btn-primary'> Register</button>
+                                </Link>
                             </div>
-                            <div>
-                            <p>Or,</p>
-                               <Link to=""> 
-                               <button onClick={handleGoogleSignIn}
-                               className='btn btn-sm block btn-outline btn-primary'> <FaGoogle /> Google Login!</button>
-                               </Link>
+                            <div className="flex gap-5">
+                                <p className="text-gray-400">Or,</p>
+
+                                <button onClick={handleGoogleSignIn}
+                                    className='btn btn-sm btn-outline btn-primary flex'> <FaGoogle /> Google Login!</button>
+
                             </div>
                         </form>
                     </div>
                 </div>
             </div>
-              
+
         </div>
     );
 };

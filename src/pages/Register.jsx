@@ -5,6 +5,8 @@ import { Helmet } from 'react-helmet-async';
 import { IoMdEye } from 'react-icons/io';
 import { RiEyeCloseLine } from 'react-icons/ri';
 import { Link } from 'react-router-dom';
+
+
 const Register = () => {
     const { createNewUser, setUser } = useContext(AuthContext);
     const [showPass, setShowPass] = useState(false);
