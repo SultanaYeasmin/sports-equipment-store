@@ -1,4 +1,5 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import { useLoaderData } from 'react-router-dom';
 
 const Details = () => {
@@ -7,6 +8,7 @@ const Details = () => {
     const { photo, itemName, categoryName, description, price, rating, customization, time, stockQuantity, userEmail, userName } = singleEquipmentData;
     return (
         <div>
+             <Helmet> <title>AllEquipment | EquiSports</title></Helmet>
             <div className="card bg-base-100 w-96 shadow-xl mx-auto my-20">
                 <figure className=''>
                     <img  className='w-full h-full'

@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async";
 import { useLoaderData } from "react-router-dom";
 // import Equipment from "../components/Equipment";
 import { Link } from "react-router-dom";
@@ -8,6 +9,7 @@ const AllEquipment = () => {
 
     return (
         <div>
+              <Helmet> <title>All Equipment | EquiSports</title></Helmet>
             <div className="overflow-x-auto my-20">
                 <table className="table table-xs">
                     <thead>

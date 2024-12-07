@@ -1,4 +1,5 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import Swal from 'sweetalert2';
 
 const AddEquipment = () => {
@@ -50,6 +51,7 @@ const AddEquipment = () => {
 
     return (
         <div>
+             <Helmet> <title>Add Equipment | EquiSports</title></Helmet>
             <div className="hero bg-base-200">
                 <div className="hero-content flex-col">
                     <div className="text-center">

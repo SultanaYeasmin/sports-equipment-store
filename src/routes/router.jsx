@@ -4,13 +4,13 @@ import Layout from '../layout/Layout';
 import ErrorPage from '../pages/ErrorPage';
 import Home from '../pages/Home';
 import Login from '../pages/Login';
-// import Register from '../pages/Register';
+import Register from '../pages/Register';
 import AddEquipment from '../pages/AddEquipment';
 import Update from '../pages/Update';
 import Details from '../pages/Details';
 import MyEquipmentList from '../pages/MyEquipmentList';
 import AllEquipment from '../pages/AllEquipment';
-// import PrivateRoute from './PrivateRoute';
+import PrivateRoute from './PrivateRoute';
 
 const router = createBrowserRouter([
   {
@@ -28,8 +28,8 @@ const router = createBrowserRouter([
       },
       {
         path: '/register',
-        element: <div>register</div>
-        // element: <Register/>
+        // element: <div>register</div>
+        element: <Register/>
       },
       {
         path: '/addEquipment',
