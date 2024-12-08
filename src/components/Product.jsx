@@ -8,7 +8,7 @@ const Product = ({ product }) => {
     return (
         <div>
 
-            <div className="card bg-base-100 w-96 shadow-xl mx-auto my-20 h-[650px]">
+            <div className="card bg-base-100 w-96 shadow-xl mx-auto my-20 h-[600px]">
                 <figure className='h-[400px]'>
                     <img className='w-full h-full'
                         src={photo}
@@ -19,20 +19,12 @@ const Product = ({ product }) => {
                         {itemName}
                         <div className="badge badge-secondary">{categoryName}</div>
                     </h2>
-                    <p>{description}</p>
+                    <p className='text-base text-gray-500'>{description}</p>
                     <div className="card-actions justify-end">
                         <div className="badge badge-outline">Price: $ {price}</div>
                         <div className="badge badge-outline">Rating: {rating}</div>
                     </div>
-                    <div className='text-sm'>
-                        <div>Customization: {customization}</div>
-                        <div>Available quantity: {stockQuantity}</div>
-                        <div>Processing Time: {time}</div>
-                    </div>
-                    <div className='text-black-100'>
-                        contact: <br /> {userName}, <br /> {userEmail}
-                    </div>
-
+                   
                     {
                         user ? 
                         <Link to={`/details/${_id}`}>

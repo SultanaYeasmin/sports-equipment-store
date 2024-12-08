@@ -55,7 +55,8 @@ const router = createBrowserRouter([
       },
       {
         path: '/myEquipmentList',
-        element: <PrivateRoute><MyEquipmentList/></PrivateRoute>
+        element: <PrivateRoute><MyEquipmentList/></PrivateRoute>,
+        loader: ({ params }) => fetch(`http://localhost:5000/equipments/${params.id}`)
       },
 
     ]

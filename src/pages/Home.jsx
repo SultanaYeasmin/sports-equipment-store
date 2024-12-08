@@ -10,7 +10,15 @@ const Home = () => {
     return (
         <div>
             <Banner></Banner>
+            <p className='text-2xl text-center font-extrabold'>
+            Our Products
+            </p>
+            <p className='text-md text-center font-normal'>
+           Buy a wide range of sports items from EquiSports!
+            </p>
+          
            <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5'>
+          
            {
                 products.map((product, idx) => <Product key={idx} product={product}></Product>)
             }

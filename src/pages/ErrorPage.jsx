@@ -4,7 +4,7 @@ import React from 'react';
 const ErrorPage = () => {
 
     return (
-        <div className='mx-auto py-20 text-center bg-red-50 italic' >
+        <div className='mx-auto py-20 text-center italic' >
            <h1 className='text-9xl text-red-700 ' >4 0 4 !
              </h1>
            <h1 className='text-3xl text-red-700' > Page not found!
