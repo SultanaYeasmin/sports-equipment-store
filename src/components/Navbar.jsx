@@ -1,15 +1,43 @@
 import React, { useContext } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, NavLink} from 'react-router-dom';
 import { AuthContext } from '../provider/AuthProvider';
 import './Navbar.css'
+import Swal from 'sweetalert2';
 
 
 const Navbar = () => {
   const { logOut, user } = useContext(AuthContext);
   console.log(user)
-  const { photoURL, displayName } = user || {};
+  const {photoURL, displayName} = user || {};
   console.log(photoURL, displayName);
   console.log(user)
+
+  const handleLogOut = () => {
+    logOut()
+      .then(() => {
+
+        console.log("Sign-out successful.")
+        Swal.fire({
+          title: "Wow!",
+          text: "Sign-out successful!",
+          icon: "success"
+        });
+        // Sign-out successful.
+      })
+      
+      .catch((error) => {
+        // An error happened.
+        console.log(" not successful.")
+        Swal.fire({
+          title: "oops!",
+          text: "not successful!",
+          icon: "success"
+        });
+      });
+  }
+
+
+
 
   return (
     <div>
@@ -36,14 +64,14 @@ const Navbar = () => {
               <NavLink to='/'><li>Home</li></NavLink>
               <NavLink to="/allEquipment"><li>All Sports Equipment</li></NavLink>
               {
-                user && <>
+               (user) && <>
                   <NavLink to="/addEquipment" className='mx-5'><li>Add Equipment</li></NavLink>
-                </>
+                </> 
               }
               {
-                user && <>
+               (user) && <>
                   <NavLink to="/myEquipmentList"><li>My Equipment List</li></NavLink>
-                </>
+                </> 
               }
               {/* <NavLink to="/register"><li>Register</li></NavLink>
               <NavLink to="/login"><li>Login</li></NavLink> */}
@@ -57,33 +85,36 @@ const Navbar = () => {
 
             <NavLink to="/allEquipment"><li>All Sports Equipment</li></NavLink>
             {
-              user && <>
+             (user) &&<>
                 <NavLink to="/addEquipment" className='mx-5'><li>Add Equipment</li></NavLink>
-              </>
+              </> 
             }
             {
-              user && <>
+             (user) && <>
                 <NavLink to="/myEquipmentList"><li>My Equipment List</li></NavLink>
-              </>
+              </> 
             }
           </ul>
 
         </div>
         <div className="navbar-end">
           {
-            (user) ? <>
-              <div className="flex items-center gap-10">
-                <div className="container relative">
-                  <img className="rounded-full w-12 h-12" src={photoURL} />
-                  <div className="overlay">{displayName}</div>
+           user ?
+              <>
+                <div className="flex items-center gap-10">
+                  <div className="container relative">
+                    <img className="rounded-full w-12 h-12" src={photoURL} />
+                    <div className="overlay">{displayName}</div>
+                  </div>
+                  <Link to="/">
+                    <button onClick={handleLogOut}
+                      className="p-0 w-20 btn btn-outline">Log Out</button>
+                  </Link>
                 </div>
-                <Link to="/"> 
-                 <button onClick={logOut}
-                 className="p-0 w-20 btn btn-outline">Log Out</button>
-                 </Link>
-              </div>
-            </>
-              :
+              </>
+             
+             :
+
               <>
                 <NavLink to="/register" className='mx-5 btn btn-outline btn-sm btn-info'>Register</NavLink>
                 <NavLink to="/login" className='btn btn-outline btn-sm btn-info'>Login</NavLink>

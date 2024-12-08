@@ -1,6 +1,6 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
-import { useContext, useState} from 'react';
+import { useContext, useState } from 'react';
 import { useLocation } from 'react-router'
 import { AuthContext } from '../provider/AuthProvider';
 import Swal from 'sweetalert2';
@@ -13,9 +13,9 @@ import { useNavigate } from "react-router";
 
 const Login = () => {
     const location = useLocation();
-
-const navigate = useNavigate();
-    const { userLogin, signInWithGoogle, setUser} = useContext(AuthContext);
+    const navigate = useNavigate();
+    
+    const {userLogin, signInWithGoogle, setUser} = useContext(AuthContext);
     const [showPass, setShowPass] = useState(false);
 
     const handleSignIn = (event) => {
@@ -31,16 +31,17 @@ const navigate = useNavigate();
         userLogin(email, password)
             .then((userCredential) => {
                 // Signed in 
-                const signedInUser = userCredential.user;
-                setUser(signedInUser);
-                console.log(signedInUser);
-                navigate((location?.state) ? "location.state" : "/")
+                const user = userCredential.user;
+                setUser(user);
+                console.log(user);
+                navigate((location?.state) ? "location.state" : "/");
+
                 Swal.fire({
                     title: "Wow!",
                     text: "You r logged-in successfully!",
                     icon: "success"
                 });
-              
+
 
             })
             .catch((error) => {
@@ -77,7 +78,7 @@ const navigate = useNavigate();
                 const errorCode = error.code;
                 const errorMessage = error.message;
                 // The email of the user's account used.
-               console.log(errorCode, errorMessage)
+                console.log(errorCode, errorMessage)
                 Swal.fire({
                     icon: "error",
                     title: "Oops...",

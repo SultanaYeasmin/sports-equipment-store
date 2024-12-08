@@ -1,8 +1,9 @@
 import { createContext, useEffect, useState } from "react";
 import app from "../firebase/firebase.config";
-import { createUserWithEmailAndPassword, getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut } from "firebase/auth";
+import { createUserWithEmailAndPassword, getAuth, GoogleAuthProvider,
+     onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile } from "firebase/auth";
 
-export const AuthContext = createContext();
+export const AuthContext = createContext(null);
 const auth = getAuth(app);
 const googleProvider = new GoogleAuthProvider();
 
@@ -14,37 +15,38 @@ const AuthProvider = ({ children }) => {
 
     const createNewUser = (email, password) => {
         setLoading(true);
-        return createUserWithEmailAndPassword(auth, email, password)
+        return createUserWithEmailAndPassword(auth, email, password);
     }
     const userLogin = (email, password) => {
         setLoading(true);
-        return signInWithEmailAndPassword(auth, email, password)
+        return signInWithEmailAndPassword(auth, email, password);
     }
     const logOut = () => {
         setLoading(true);
-        return signOut(auth)
+        return signOut(auth);
     }
 
     const signInWithGoogle = () => {
         return signInWithPopup(auth, googleProvider);
 
     }
-    const authInfo = {
-        createNewUser, userLogin, logOut, user, setUser, loading, setLoading, signInWithGoogle
+    const updateUserProfile = (updatedData) =>{
+       
+        return updateProfile(auth.currentUser, updatedData);
     }
-
-
+    const authInfo = {
+        createNewUser, userLogin, logOut, user, setUser, loading, setLoading, signInWithGoogle, updateUserProfile
+    }
+   
     useEffect(() => {
-     const unsubscribe =   onAuthStateChanged(auth, (currentUser) => {
-            if (currentUser) {
-              console.log(currentUser);
-              setUser(currentUser);
-              setLoading(false);
-            } 
+        const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+           
+            setUser(currentUser);
+            setLoading(false);
         });
         return () => {
             unsubscribe();
-        }
+        };
 
     }, [])
 

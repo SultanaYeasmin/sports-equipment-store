@@ -4,13 +4,14 @@ import Swal from 'sweetalert2';
 import { Helmet } from 'react-helmet-async';
 import { IoMdEye } from 'react-icons/io';
 import { RiEyeCloseLine } from 'react-icons/ri';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 
 const Register = () => {
-    const { createNewUser, setUser } = useContext(AuthContext);
+    const { createNewUser, setUser, updateUserProfile} = useContext(AuthContext);
+    const navigate = useNavigate();
     const [showPass, setShowPass] = useState(false);
-
+    const [success, setSuccess] = useState(false);
     const handleSignUp = (event) => {
         event.preventDefault();
 
@@ -19,10 +20,9 @@ const Register = () => {
         const email = form.email.value;
         const photoURL = form.photoURL.value;
         const password = form.password.value;
-
-
-        const newUser = { name, email, photoURL, password }
-        console.log(newUser);
+        const newUser = { name, email, photoURL };
+        console.log(newUser)
+       
 
         const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z]).{6,}$/;
         if (!passwordRegex.test(password)) {
@@ -34,19 +34,43 @@ const Register = () => {
             });
             return;
         }
+        setSuccess(false);
         createNewUser(email, password)
             .then((userCredential) => {
                 // Signed up 
                 const user = userCredential.user;
                 setUser(user);
-                console.log(user);
-
-                Swal.fire({
-                    title: "Wow!",
-                    text: "Your account is signed up successfully!",
-                    icon: "success"
-                });
-
+            
+                updateUserProfile({
+                    displayName: name,
+                    photoURL: photoURL
+                })
+                    .then(() => {
+                        setSuccess(false);
+                        // Profile updated!
+                        navigate("/");
+                    }).catch((errorU) => {
+                        // An error occurred
+                        // console.log(errorU)
+                    });
+            //     const newUser = { name, email, photoURL }
+            // fetch('http://localhost:5000/users',{
+            //     method: 'POST',
+            //     headers: {
+            //         'content-type': 'application/json'
+            //     },
+            //     body: JSON.stringify(newUser),
+            // })
+            // .then(res => res.json())
+            // .then(data => {
+            //     if(data.insertedId){
+            //         Swal.fire({
+            //             title: "Wow!",
+            //            text: "Your account is signed up successfully!",
+            //             icon: "success"
+            //         });
+            //     }
+            // })
 
             })
             .catch((error) => {

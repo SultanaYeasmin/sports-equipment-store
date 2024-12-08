@@ -20,7 +20,8 @@ const router = createBrowserRouter([
     children: [
       {
         path: '/',
-        element: <Home></Home>
+        element: <Home></Home>,
+        loader: () => fetch('http://localhost:5000/equipments')
       },
       {
         path: '/login',
@@ -28,12 +29,12 @@ const router = createBrowserRouter([
       },
       {
         path: '/register',
-        // element: <div>register</div>
+       
         element: <Register/>
       },
       {
         path: '/addEquipment',
-        element: <AddEquipment />
+        element: <PrivateRoute><AddEquipment /></PrivateRoute>
       },
       {
         path: '/allEquipment',
@@ -48,14 +49,14 @@ const router = createBrowserRouter([
 
       {
         path: '/details/:id',
-        element: <Details />,
-        // element:<PrivateRoute><Details/></PrivateRoute>
+       
+        element:<PrivateRoute><Details/></PrivateRoute>,
         loader: ({ params }) => fetch(`http://localhost:5000/equipments/${params.id}`)
       },
-      // {
-      //   path: '/myEquipmentList',
-      //   element: <PrivateRoute><MyEquipmentList/></PrivateRoute>
-      // },
+      {
+        path: '/myEquipmentList',
+        element: <PrivateRoute><MyEquipmentList/></PrivateRoute>
+      },
 
     ]
 
