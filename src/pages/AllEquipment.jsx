@@ -9,7 +9,7 @@ const AllEquipment = () => {
 
     return (
         <div>
-              <Helmet> <title>All Equipment | EquiSports</title></Helmet>
+            <Helmet> <title>All Equipment | EquiSports</title></Helmet>
             <div className="overflow-x-auto my-20">
                 <table className="table table-xs">
                     <thead>
@@ -22,7 +22,6 @@ const AllEquipment = () => {
                             <th>Price (USD)</th>
                             <th>Rating</th>
                             <th>Details</th>
-
                         </tr>
                     </thead>
                     <tbody>

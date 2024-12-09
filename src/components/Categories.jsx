@@ -1,38 +1,81 @@
 import React from 'react';
+import sports from "./../assets/sports.jpg"
+import indoor from "./../assets/indoor.jpg"
+import outdoor from "./../assets/outdoor.jpg"
+import sportsWear from "./../assets/sports-wear.jpg"
+import fitness from "./../assets/fitness gear.jpg"
+import misc from "./../assets/misc.jpg"
 
 const Categories = () => {
     return (
-        <div className='container mx-auto my-20 px-10'>
-            <h1>Categories</h1>
-  <div className='grid grid-cols-3 justify-between items-center gap-10 '>
-            <div className="card card-compact bg-base-100 w-96 shadow-xl">
+        <div className='container mx-auto my-20 px-10 '>
+           <div>
+            <h1 className='text-3xl text-center text-extrabold'>Categories</h1>
+            <p className='text-base text-center my-4'>We have items of following categories:</p>
+           </div>
+  <div className='grid grid-cols-3 justify-between items-center gap-10'>
+            <div className="card card-compact bg-base-100 w-full h-[380px]  shadow-xl">
                 <figure>
-                    <img
-                        src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp"
+                    <img className='h-[350px]'
+                        src={sports}
                         alt="Shoes" />
                 </figure>
                 <div className="card-body">
                     <h2 className="card-title">Sports Equipment</h2>
                    
                 </div>
-            </div><div className="card card-compact bg-base-100 w-96 shadow-xl">
+            </div><div className="card card-compact bg-base-100 w-full h-[380px] shadow-xl">
                 <figure>
-                    <img
-                        src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp"
+                    <img className='h-[350px]'
+                        src={fitness}
                         alt="Shoes" />
                 </figure>
                 <div className="card-body">
                     <h2 className="card-title">Fitness Gear</h2>
                    
                 </div>
-            </div><div className="card card-compact bg-base-100 w-96 shadow-xl">
+            </div>
+            <div className="card card-compact bg-base-100 w-full h-[380px]  shadow-xl">
                 <figure>
-                    <img
-                        src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp"
+                    <img className='h-[350px]'
+                        src={outdoor}
                         alt="Shoes" />
                 </figure>
                 <div className="card-body">
                     <h2 className="card-title">Outdoor Gear</h2>
+                   
+                </div>
+            </div>
+            <div className="card card-compact bg-base-100 w-full h-[380px]  shadow-xl">
+                <figure>
+                    <img className='h-[350px]'
+                        src={indoor}
+                        alt="Shoes" />
+                </figure>
+                <div className="card-body">
+                    <h2 className="card-title">Indoor Games</h2>
+                   
+                </div>
+            </div>
+            <div className="card card-compact bg-base-100 w-full h-[380px]  shadow-xl">
+                <figure>
+                    <img className='h-[350px]'
+                        src={sportsWear}
+                        alt="Shoes" />
+                </figure>
+                <div className="card-body">
+                    <h2 className="card-title">Sports wear</h2>
+                   
+                </div>
+            </div>
+            <div className="card card-compact bg-base-100 w-full h-[380px]  shadow-xl">
+                <figure>
+                    <img className='h-[350px]'
+                        src={misc}
+                        alt="Shoes" />
+                </figure>
+                <div className="card-body">
+                    <h2 className="card-title">Misc. items</h2>
                    
                 </div>
             </div>

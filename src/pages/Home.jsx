@@ -4,6 +4,8 @@ import Product from '../components/Product';
 import Categories from '../components/Categories';
 import Loader from '../components/Loader';
 import { useLoaderData } from 'react-router-dom';
+import Reviews from '../components/Reviews';
+import WhyUS from '../components/WhyUS';
 
 const Home = () => {
     const products = useLoaderData()
@@ -25,6 +27,8 @@ const Home = () => {
         
            </div>
          <Categories></Categories>
+         <Reviews></Reviews>
+       <WhyUS></WhyUS>
        
         </div>
     );
