@@ -21,7 +21,7 @@ const Update = () => {
         const userName = form.userName.value;
         const description = form.description.value;
         const customization = form.customization.value;
-
+        const rating = form.rating.value;
         const updatedProduct = {photo, itemName, categoryName,price, time, stockQuantity, userEmail, userName, description, customization, rating}
        
         console.log(updatedProduct);
