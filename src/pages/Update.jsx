@@ -92,7 +92,7 @@ const Update = () => {
                                     <label className="label">
                                         <span className="label-text">Price</span>
                                     </label>
-                                    <input defaultValue={price} name='price' type="text" placeholder="Price" className="input input-bordered text-gray-500 text-[10px]" required />
+                                    <input defaultValue={price} name='price' type="number" placeholder="Price" className="input input-bordered text-gray-500 text-[10px]" required />
 
                                 </div>
                             </div>

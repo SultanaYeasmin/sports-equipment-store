@@ -1,15 +1,41 @@
+import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { useLoaderData } from "react-router-dom";
 // import Equipment from "../components/Equipment";
 import { Link } from "react-router-dom";
+import { FaSortAmountDownAlt, FaSortAmountUp } from "react-icons/fa";
 
 const AllEquipment = () => {
-    const equipments = useLoaderData();
-    console.log(equipments)
+    const allEquipments = useLoaderData();
+    const [equipments, setEquips] = useState(allEquipments)
+    
+    console.log(equipments);
+
+    const handleSort = () =>{
+
+       const sortedData = [...equipments]
+       sortedData.sort(function(a, b){return a.price-b.price});
+       setEquips(sortedData);
+    }
+    const handleSortAscending = () =>{
+        const sortedData = [...equipments]
+       sortedData.sort(function(a, b){return b.price-a.price});
+       setEquips(sortedData)
+    }
 
     return (
         <div>
             <Helmet> <title>All Equipment | EquiSports</title></Helmet>
+            <div className="flex justify-end gap-10">
+            <div className="flex justify-center">
+                <button onClick={handleSortAscending} className="btn btn-primary mt-10 flex">
+                <FaSortAmountDownAlt />Sort Price (descending)</button>
+            </div>
+            <div className="flex justify-center">
+                <button onClick={handleSort} className="btn btn-primary mt-10 flex">
+                <FaSortAmountUp />Sort Price (ascending)</button>
+            </div>
+            </div>
             <div className="overflow-x-auto my-20">
                 <table className="table table-xs">
                     <thead>

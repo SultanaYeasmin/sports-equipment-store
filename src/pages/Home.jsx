@@ -10,7 +10,7 @@ import WhyUS from '../components/WhyUS';
 const Home = () => {
     const products = useLoaderData()
     return (
-        <div>
+        <div className='container mx-auto'>
             <Banner></Banner>
             <p className='text-2xl text-center font-extrabold'>
             Our Products
