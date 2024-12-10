@@ -3,6 +3,7 @@ import { Link, NavLink } from 'react-router-dom';
 import { AuthContext } from '../provider/AuthProvider';
 import './Navbar.css'
 import Swal from 'sweetalert2';
+import { Fade } from 'react-awesome-reveal';
 
 
 const Navbar = () => {
@@ -41,7 +42,9 @@ const Navbar = () => {
 
   return (
     <div>
+     
       <div className="navbar bg-base-100">
+       
         <div className="navbar-start">
           <div className="dropdown">
             <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -79,6 +82,7 @@ const Navbar = () => {
           </div>
           <a className="btn btn-ghost text-xl">EquiSports </a>
         </div>
+        <Fade cascade damping={0.2}>
         <div className="navbar-center hidden lg:flex">
           <ul className="menu menu-horizontal px-1">
             <NavLink to='/'><li className='mx-5'>Home</li></NavLink>
@@ -97,6 +101,7 @@ const Navbar = () => {
           </ul>
 
         </div>
+        </Fade>
         <div className="navbar-end">
           {
             user ?
@@ -123,6 +128,7 @@ const Navbar = () => {
           <input type="checkbox" value="synthwave" className="toggle theme-controller ml-4" />
         </div>
       </div>
+     
     </div>
   );
 };
