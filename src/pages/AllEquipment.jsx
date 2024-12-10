@@ -12,15 +12,14 @@ const AllEquipment = () => {
     console.log(equipments);
 
     const handleSort = () =>{
-
        const sortedData = [...equipments]
        sortedData.sort(function(a, b){return a.price-b.price});
        setEquips(sortedData);
     }
-    const handleSortAscending = () =>{
-        const sortedData = [...equipments]
+    const handleSort1 = () =>{
+        const sortedData = [...equipments];
        sortedData.sort(function(a, b){return b.price-a.price});
-       setEquips(sortedData)
+       setEquips(sortedData);
     }
 
     return (
@@ -28,7 +27,7 @@ const AllEquipment = () => {
             <Helmet> <title>All Equipment | EquiSports</title></Helmet>
             <div className="flex justify-end gap-10">
             <div className="flex justify-center">
-                <button onClick={handleSortAscending} className="btn btn-primary mt-10 flex">
+                <button onClick={handleSort1} className="btn btn-primary mt-10 flex">
                 <FaSortAmountDownAlt />Sort Price (descending)</button>
             </div>
             <div className="flex justify-center">

@@ -1,5 +1,5 @@
 import React, { useContext } from 'react';
-import { Link, NavLink} from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { AuthContext } from '../provider/AuthProvider';
 import './Navbar.css'
 import Swal from 'sweetalert2';
@@ -8,7 +8,7 @@ import Swal from 'sweetalert2';
 const Navbar = () => {
   const { logOut, user } = useContext(AuthContext);
   console.log(user)
-  const {photoURL, displayName} = user || {};
+  const { photoURL, displayName } = user || {};
   console.log(photoURL, displayName);
   console.log(user)
 
@@ -24,7 +24,7 @@ const Navbar = () => {
         });
         // Sign-out successful.
       })
-      
+
       .catch((error) => {
         // An error happened.
         console.log(" not successful.")
@@ -64,14 +64,14 @@ const Navbar = () => {
               <NavLink to='/'><li>Home</li></NavLink>
               <NavLink to="/allEquipment"><li>All Sports Equipment</li></NavLink>
               {
-               (user) && <>
+                (user) && <>
                   <NavLink to="/addEquipment" className='mx-5'><li>Add Equipment</li></NavLink>
-                </> 
+                </>
               }
               {
-               (user) && <>
+                (user) && <>
                   <NavLink to="/myEquipmentList"><li>My Equipment List</li></NavLink>
-                </> 
+                </>
               }
               {/* <NavLink to="/register"><li>Register</li></NavLink>
               <NavLink to="/login"><li>Login</li></NavLink> */}
@@ -85,21 +85,21 @@ const Navbar = () => {
 
             <NavLink to="/allEquipment"><li>All Sports Equipment</li></NavLink>
             {
-             (user) &&<>
+              (user) && <>
                 <NavLink to="/addEquipment" className='mx-5'><li>Add Equipment</li></NavLink>
-              </> 
+              </>
             }
             {
-             (user) && <>
+              (user) && <>
                 <NavLink to="/myEquipmentList"><li>My Equipment List</li></NavLink>
-              </> 
+              </>
             }
           </ul>
 
         </div>
         <div className="navbar-end">
           {
-           user ?
+            user ?
               <>
                 <div className="flex items-center gap-10">
                   <div className="container relative">
@@ -112,15 +112,15 @@ const Navbar = () => {
                   </Link>
                 </div>
               </>
-             
-             :
+
+              :
 
               <>
                 <NavLink to="/register" className='mx-5 btn btn-outline btn-sm btn-info'>Register</NavLink>
                 <NavLink to="/login" className='btn btn-outline btn-sm btn-info'>Login</NavLink>
               </>
           }
-
+          <input type="checkbox" value="synthwave" className="toggle theme-controller ml-4" />
         </div>
       </div>
     </div>
