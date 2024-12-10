@@ -43,7 +43,8 @@ const router = createBrowserRouter([
       },
       {
         path: '/update/:id',
-        element: <Update />,
+        element:<PrivateRoute><Update /></PrivateRoute>,
+        
         loader: ({ params }) => fetch(`http://localhost:5000/equipments/${params.id}`)
       },
 

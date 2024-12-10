@@ -8,13 +8,13 @@ import misc from "./../assets/misc.jpg"
 
 const Categories = () => {
     return (
-        <div className='container mx-auto my-20 px-10 '>
+        <div className='container mx-auto my-20 px-10 bg-lime-600 rounded-md p-10 '>
            <div>
-            <h1 className='text-3xl text-center text-extrabold'>Categories</h1>
-            <p className='text-base text-center my-4'>We have items of following categories:</p>
+            <h1 className='text-3xl text-center text-extrabold text-white'>Categories</h1>
+            <p className='text-base text-center my-4 text-white'>We have items of following categories:</p>
            </div>
   <div className='grid grid-cols-3 justify-between items-center gap-10'>
-            <div className="card card-compact bg-base-100 w-full h-[380px]  shadow-xl">
+            <div className="card card-compact bg-base-100 w-full h-[280px]  shadow-xl">
                 <figure>
                     <img className='h-[350px]'
                         src={sports}
@@ -24,7 +24,7 @@ const Categories = () => {
                     <h2 className="card-title">Sports Equipment</h2>
                    
                 </div>
-            </div><div className="card card-compact bg-base-100 w-full h-[380px] shadow-xl">
+            </div><div className="card card-compact bg-base-100 w-full h-[280px] shadow-xl">
                 <figure>
                     <img className='h-[350px]'
                         src={fitness}
@@ -35,7 +35,7 @@ const Categories = () => {
                    
                 </div>
             </div>
-            <div className="card card-compact bg-base-100 w-full h-[380px]  shadow-xl">
+            <div className="card card-compact bg-base-100 w-full h-[280px]  shadow-xl">
                 <figure>
                     <img className='h-[350px]'
                         src={outdoor}
@@ -46,7 +46,7 @@ const Categories = () => {
                    
                 </div>
             </div>
-            <div className="card card-compact bg-base-100 w-full h-[380px]  shadow-xl">
+            <div className="card card-compact bg-base-100 w-full h-[280px]  shadow-xl">
                 <figure>
                     <img className='h-[350px]'
                         src={indoor}
@@ -57,7 +57,7 @@ const Categories = () => {
                    
                 </div>
             </div>
-            <div className="card card-compact bg-base-100 w-full h-[380px]  shadow-xl">
+            <div className="card card-compact bg-base-100 w-full h-[280px]  shadow-xl">
                 <figure>
                     <img className='h-[350px]'
                         src={sportsWear}
@@ -68,7 +68,7 @@ const Categories = () => {
                    
                 </div>
             </div>
-            <div className="card card-compact bg-base-100 w-full h-[380px]  shadow-xl">
+            <div className="card card-compact bg-base-100 w-full h-[280px]  shadow-xl">
                 <figure>
                     <img className='h-[350px]'
                         src={misc}

@@ -11,11 +11,12 @@ const Home = () => {
     const products = useLoaderData()
     return (
         <div className='container mx-auto'>
+            
             <Banner></Banner>
             <p className='text-2xl text-center font-extrabold'>
             Our Products
             </p>
-            <p className='text-md text-center font-normal'>
+            <p className='text-md text-center font-normal mb-10'>
            Buy a wide range of sports items from EquiSports!
             </p>
           

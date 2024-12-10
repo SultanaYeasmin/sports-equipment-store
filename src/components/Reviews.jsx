@@ -9,8 +9,8 @@ const Reviews = () => {
         <div className='my-20'>
             <h1 className='text-center font-extrabold text-3xl'>Reviews</h1>
             <p className='text-base text-center my-4'>We have excellent reviews about our website:</p>
-            <div className='grid grid-cols-[2fr_1fr] gap-20 my-10'>
-                <div className='bg-slate-200 p-5 rounded-3xl'>
+            <div className='lg:grid lg:grid-cols-[2fr_1fr] gap-20 my-10'>
+                <div className='bg-pink-300 p-5 rounded-3xl my-10'>
                     <div className='flex gap-20 items-center' >
                         <img className='h-11 w-11 rounded-full' src={rev1} alt="" />
                         <div className="rating gap-1">
@@ -26,7 +26,7 @@ const Reviews = () => {
                         <p className='text-gray-600 text-sm mt-2'>-- by John Smith</p>
                     </div>
                 </div>
-                <div className='bg-slate-200 p-5 rounded-3xl'>
+                <div className='bg-pink-300 p-5 rounded-3xl'>
                     <div className='flex gap-20 items-center' >
                         <img className='h-11 w-11 rounded-full' src={rev2} alt="" />
                         <div className="rating gap-1">
@@ -43,8 +43,8 @@ const Reviews = () => {
                     </div>
                 </div>
             </div>
-            <div className='grid grid-cols-[1fr_2fr] gap-20 my-10'>
-                <div className='bg-slate-200 p-5 rounded-3xl'>
+            <div className='lg:grid lg:grid-cols-[1fr_2fr] gap-20 my-10'>
+                <div className='bg-pink-300 p-5 rounded-3xl'>
                     <div className='flex gap-20 items-center' >
                         <img className='h-11 w-11 rounded-full' src={rev3} alt="" />
                         <div className="rating gap-1">
@@ -60,7 +60,7 @@ const Reviews = () => {
                         <p className='text-gray-600 text-sm mt-2'>--by Alif Islam</p>
                     </div>
                 </div>
-                <div className='bg-slate-200 p-5 rounded-3xl'>
+                <div className='bg-pink-300 p-5 rounded-3xl my-10'>
                     <div className='flex gap-20 items-center' >
                         <img className='h-11 w-11 rounded-full' src={rev4} alt="" />
                         <div className="rating gap-1">

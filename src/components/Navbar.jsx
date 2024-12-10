@@ -43,7 +43,7 @@ const Navbar = () => {
   return (
     <div>
      
-      <div className="navbar bg-base-100">
+      <div className="navbar bg-sky-600 text-white">
        
         <div className="navbar-start">
           <div className="dropdown">
@@ -68,7 +68,7 @@ const Navbar = () => {
               <NavLink to="/allEquipment"><li>All Sports Equipment</li></NavLink>
               {
                 (user) && <>
-                  <NavLink to="/addEquipment" className='mx-5'><li>Add Equipment</li></NavLink>
+                  <NavLink to="/addEquipment" className=''><li>Add Equipment</li></NavLink>
                 </>
               }
               {
@@ -90,7 +90,7 @@ const Navbar = () => {
             <NavLink to="/allEquipment"><li>All Sports Equipment</li></NavLink>
             {
               (user) && <>
-                <NavLink to="/addEquipment" className='mx-5'><li>Add Equipment</li></NavLink>
+                <NavLink to="/addEquipment" className='lg:mx-5'><li>Add Equipment</li></NavLink>
               </>
             }
             {
@@ -106,14 +106,14 @@ const Navbar = () => {
           {
             user ?
               <>
-                <div className="flex items-center gap-10">
+                <div className="flex items-center gap-1 ">
                   <div className="container relative">
-                    <img className="rounded-full w-12 h-12" src={photoURL} />
+                    <img className="rounded-full w-12 h-12 mr-3" src={photoURL} />
                     <div className="overlay">{displayName}</div>
                   </div>
                   <Link to="/">
                     <button onClick={handleLogOut}
-                      className="p-0 w-20 btn btn-outline">Log Out</button>
+                      className="p-0 w-20 btn btn-sm text-xs mr-3">Log Out</button>
                   </Link>
                 </div>
               </>
@@ -121,11 +121,12 @@ const Navbar = () => {
               :
 
               <>
-                <NavLink to="/register" className='mx-5 btn btn-outline btn-sm btn-info'>Register</NavLink>
-                <NavLink to="/login" className='btn btn-outline btn-sm btn-info'>Login</NavLink>
+                <NavLink to="/register" className='mx-2 btn btn-outline btn-sm'>Register</NavLink>
+                <NavLink to="/login" className='btn btn-outline btn-sm'>Login</NavLink>
+                
               </>
           }
-          <input type="checkbox" value="synthwave" className="toggle theme-controller ml-4" />
+          {/* <input type="checkbox" value="synthwave" className="toggle theme-controller ml-4"  /> */}
         </div>
       </div>
      

@@ -9,18 +9,18 @@ const Product = ({ product }) => {
     return (
 
 
-        <div className="card bg-base-100 w-96 shadow-xl mx-auto h-[600px]">
-            <figure className='h-[400px]'>
-                <img className='w-full h-full'
+        <div className="card bg-blue-300 w-80 shadow-xl mx-auto h-[450px]">
+            <figure className='h-[300px]'>
+                <img className='w-full h-full p-5 rounded-3xl'
                     src={photo}
                     alt={itemName} />
             </figure>
             <div className="card-body">
-                <h2 className="card-title">
+                <h2 className="card-title text-blue-950">
                     {itemName}
                     <div className="badge badge-secondary">{categoryName}</div>
                 </h2>
-                <p className='text-base text-gray-500'>{description}</p>
+                <p className='text-base text-gray-800'>{description}</p>
                 <div className="card-actions justify-end">
                     <div className="badge badge-outline">Price: $ {price}</div>
                     <div className="badge badge-outline">Rating: {rating}</div>
@@ -30,13 +30,13 @@ const Product = ({ product }) => {
                     (user) ?
                     <>
                         <Link to={`/details/${_id}`}>
-                            <button className="btn text-slate-500 text-xs btn-outline btn-sm">View details</button>
+                            <button className="btn text-slate-800 text-xs btn-outline btn-sm">View details</button>
                         </Link>
                     </>
                     :
                     <>
                         <Link to="/login">
-                            <button className="btn text-slate-500 text-xs btn-outline btn-sm">View details</button>
+                            <button className="btn text-slate-800 text-xs btn-outline btn-sm">View details</button>
                         </Link>
                     </>
                 }
