@@ -95,8 +95,8 @@ const Register = () => {
                         </Fade>
 
                     </div>
-                    <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
-                        <form onSubmit={handleSignUp} className="card-body bg-blue-200 rounded-xl border-8 border-blue-700">
+                    <div className="card bg-base-100 w-full max-w-3xl shrink-0 shadow-2xl">
+                        <form onSubmit={handleSignUp} className="card-body bg-blue-200 rounded-xl border-8 border-blue-400">
                             <div className="form-control">
                                 <label className="label">
                                     <span className="label-text">Name</span>

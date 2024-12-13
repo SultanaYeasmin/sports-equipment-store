@@ -2,8 +2,13 @@ import React from 'react';
 import { useLoaderData } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import { Fade } from 'react-awesome-reveal';
+import { AuthContext } from '../provider/AuthProvider';
+import { useContext} from 'react';
 
 const Update = () => {
+    const { user } = useContext(AuthContext);
+    const { email, displayName } = user || {};
+
     const singleEquipmentData = useLoaderData();
     console.log(singleEquipmentData)
     const {_id, photo, itemName, categoryName, description, price, rating, customization, time, stockQuantity, userEmail, userName } = singleEquipmentData;
@@ -18,8 +23,8 @@ const Update = () => {
         const price = form.price.value;
         const time = form.time.value;
         const stockQuantity = form.stockQuantity.value;
-        const userEmail = form.userEmail.value;
-        const userName = form.userName.value;
+        const userEmail = email;
+        const userName = displayName;
         const description = form.description.value;
         const customization = form.customization.value;
         const rating = form.rating.value;
@@ -62,7 +67,7 @@ const Update = () => {
                     </Fade>
 
                     </div>
-                    <div className="card bg-base-100 w-full max-w-2xl shrink-0 shadow-2xl">
+                    <div className="card bg-base-100 w-full max-w-3xl shrink-0 shadow-2xl">
                         <form className="card-body bg-sky-400 rounded-xl border-2 border-green-700 p-4" onSubmit={handleSubmit}>
                             {/* first row */}
                             <div className="flex md:gap-5 flex-col md:flex-row">

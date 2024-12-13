@@ -25,7 +25,7 @@ const AllEquipment = () => {
     return (
         <div className="container mx-auto px-5">
             <Helmet> <title>All Equipment | EquiSports</title></Helmet>
-            <div className="flex justify-end gap-10 mb-10 px-5">
+            <div className="flex flex-col md:flex-row justify-end md:gap-10 mb-10 px-5">
                 <div className="flex justify-center">
                     <button onClick={handleSort1} className="btn btn-primary mt-10 flex">
                         <FaSortAmountDownAlt />Sort Price (descending)</button>
@@ -44,7 +44,7 @@ const AllEquipment = () => {
                             <th className="hidden lg:table-cell">Category Name</th>
                             <th className="hidden lg:table-cell">Sample</th>
                             <th>Available</th>
-                            <th>Price (USD)</th>
+                            <th>$ Price</th>
                             <th className="hidden lg:table-cell">Rating</th>
                             <th>Details</th>
                         </tr>
