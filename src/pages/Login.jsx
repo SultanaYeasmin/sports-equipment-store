@@ -9,6 +9,7 @@ import { IoMdEye } from 'react-icons/io';
 import { RiEyeCloseLine } from 'react-icons/ri';
 import { Link } from 'react-router-dom';
 import { useNavigate } from "react-router";
+import { Flip } from 'react-awesome-reveal';
 
 
 const Login = () => {
@@ -97,14 +98,16 @@ const Login = () => {
         <div>
             <Helmet><title>Login | EquiSports</title></Helmet>
 
-            <div className="hero bg-base-200">
+            <div className="hero bg-base-200 text-blue-600">
                 <div className="hero-content flex-col">
                     <div className="text-center">
-                        <h1 className="text-xl font-bold">Login!</h1>
+                       <Flip>
+                       <h1 className="text-xl font-bold text-blue-800">Login Form</h1>
+                       </Flip>
 
                     </div>
                     <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
-                        <form onSubmit={handleSignIn} className="card-body">
+                        <form onSubmit={handleSignIn} className="card-body bg-blue-200 rounded-xl border-8 border-blue-700">
 
                             <div className="form-control">
                                 <label className="label">
@@ -132,13 +135,13 @@ const Login = () => {
                                 <input type="submit" value="Login" className="btn btn-primary" />
                             </div>
                             <div className='flex mt-5'>
-                                <p>Not yet signed up?</p>
+                                <p className='text-base'>Not yet signed up?</p>
                                 <Link to="/register">
                                     <button className='btn btn-sm block btn-outline btn-primary'>Register</button>
                                 </Link>
                             </div>
                             <div className="flex gap-5">
-                                <p className="text-gray-400">Or,</p>
+                                <p className="text-gray-400 text-base">Or,</p>
 
                                 <button onClick={handleGoogleSignIn}
                                     className='btn btn-sm btn-outline btn-primary flex'> <FaGoogle /> Google Login!</button>

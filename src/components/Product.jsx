@@ -1,6 +1,7 @@
 import React, { useContext } from 'react';
 import { Link} from 'react-router-dom';
 import { AuthContext } from '../provider/AuthProvider';
+import { Fade } from 'react-awesome-reveal';
 
 const Product = ({ product }) => {
     
@@ -8,7 +9,7 @@ const Product = ({ product }) => {
     const { _id, photo, itemName, categoryName, price, time, stockQuantity, userEmail, userName, description, customization, rating } = product
     return (
 
-
+<Fade direction='up' triggerOnce={true}>
         <div className="card bg-blue-300 w-80 shadow-xl mx-auto h-[450px]">
             <figure className='h-[300px]'>
                 <img className='w-full h-full p-5 rounded-3xl'
@@ -44,7 +45,7 @@ const Product = ({ product }) => {
 
             </div>
         </div>
-
+        </Fade>
     );
 };
 

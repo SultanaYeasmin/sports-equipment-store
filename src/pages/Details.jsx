@@ -7,31 +7,32 @@ const Details = () => {
     console.log(singleEquipmentData)
     const { photo, itemName, categoryName, description, price, rating, customization, time, stockQuantity, userEmail, userName } = singleEquipmentData;
     return (
-        <div>
-             <Helmet> <title>AllEquipment | EquiSports</title></Helmet>
-            <div className="card bg-base-100 w-96 shadow-xl mx-auto my-20">
+        <div className='py-3'>
+            <Helmet> <title>AllEquipment | EquiSports</title></Helmet>
+            <div className="card w-96 shadow-xl mx-auto bg-blue-200 rounded-xl border-8 border-blue-700 ">
                 <figure className=''>
-                    <img  className='w-full h-full'
+                    <img className='w-full h-full p-5'
                         src={photo}
                         alt={itemName} />
                 </figure>
-                <div className="card-body">
+                <div className="card-body p-4">
                     <h2 className="card-title">
-                    {itemName}
+                        {itemName}
                         <div className="badge badge-secondary">{categoryName}</div>
                     </h2>
-                    <p>{description}</p>
+                    <p className='text-base'>{description}</p>
                     <div className="card-actions justify-end">
                         <div className="badge badge-outline">Price: $ {price}</div>
                         <div className="badge badge-outline">Rating: {rating}</div>
                     </div>
                     <div className='text-sm'>
-                        <div>Customization: {customization}</div>
-                        <div>Available quantity: {stockQuantity}</div>
-                        <div>Processing Time: {time}</div>
+                        <div><span className='font-bold'>Customization:</span> <span className='text-base-400 text-xs'> {customization}</span> </div>
+                        <div> <span className='font-bold'> Available quantity:</span> {stockQuantity}</div>
+                        <div> <span className='font-bold'> Processing Time: </span> {time}</div>
                     </div>
-                    <div className='text-black-100'>
-                        contact: <br /> {userName}, <br /> {userEmail}
+                    <div className='text-black-100 text-xs'>
+                        <span className='font-bold'> Contact Address:  </span> <span className='bg-yellow-500 btn btn-sm'>{userEmail}</span>
+                        
                     </div>
                 </div>
             </div>

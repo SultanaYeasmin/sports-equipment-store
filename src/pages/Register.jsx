@@ -5,6 +5,7 @@ import { Helmet } from 'react-helmet-async';
 import { IoMdEye } from 'react-icons/io';
 import { RiEyeCloseLine } from 'react-icons/ri';
 import { Link, useNavigate } from 'react-router-dom';
+import { Fade } from 'react-awesome-reveal';
 
 
 const Register = () => {
@@ -86,14 +87,16 @@ const Register = () => {
     return (
         <div>
             <Helmet> <title>Register | EquiSports</title></Helmet>
-            <div className="hero bg-base-200">
+            <div className="hero bg-base-200 text-blue-600">
                 <div className="hero-content flex-col">
                     <div className="text-center">
+                        <Fade direction='up'>
                         <h1 className="text-xl font-bold">Register your account!</h1>
+                        </Fade>
 
                     </div>
                     <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
-                        <form onSubmit={handleSignUp} className="card-body">
+                        <form onSubmit={handleSignUp} className="card-body bg-blue-200 rounded-xl border-8 border-blue-700">
                             <div className="form-control">
                                 <label className="label">
                                     <span className="label-text">Name</span>
@@ -132,7 +135,7 @@ const Register = () => {
                                 <input type="submit" value="Register" className="btn btn-primary" />
                             </div>
                             <div className='flex mt-5'>
-                                <p>Already signed up?</p>
+                                <p className='text-base'>Already signed up?</p>
                                <Link to="/login"> 
                                <button className='btn btn-sm block btn-outline btn-primary'> Login</button>
                                </Link>

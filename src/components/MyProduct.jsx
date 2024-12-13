@@ -49,29 +49,30 @@ const MyProduct = ({ product, setAllItems, allItems }) => {
     return (
 
 
-        <div className="card bg-base-100 w-96 shadow-xl mx-auto h-[600px]">
-            <figure className='h-[400px]'>
+        <div className="card w-80 shadow-xl mx-auto h-[480px] bg-lime-400">
+            <figure className='h-[380px] p-4'>
                 <img className='w-full h-full'
                     src={photo}
                     alt={itemName} />
             </figure>
             <div className="card-body">
                 <h2 className="card-title">
-                    {itemName}
-                    <div className="badge badge-secondary">{categoryName}</div>
+                    <div className='text-lime-900'>{itemName}</div>
+                    
+                    <div className="badge badge-secondary ">{categoryName}</div>
                 </h2>
-                <p className='text-base text-gray-500'>{description}</p>
+                <p className='text-base text-blue-800'>{description}</p>
                 <div className="card-actions justify-end">
                     <div className="badge badge-outline">Price: $ {price}</div>
                     <div className="badge badge-outline">Rating: {rating}</div>
                 </div>
 
                 <Link to={`/update/${_id}`}>
-                    <button className="btn text-slate-500 text-xs btn-outline btn-sm w-full block mx-auto">Update</button>
+                    <button className="btn text-blue-800 text-xs btn-outline btn-sm w-full block mx-auto">Update</button>
                 </Link>
 
 
-                <button onClick={()=>handleDelete(_id)} className="btn text-slate-500 text-xs btn-outline btn-sm w-full block mx-auto">Delete</button>
+                <button onClick={()=>handleDelete(_id)} className="btn text-blue-800 text-xs btn-outline btn-sm w-full block mx-auto">Delete</button>
             </div>
 
         </div>

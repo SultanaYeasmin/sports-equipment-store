@@ -4,6 +4,7 @@ import { AuthContext } from '../provider/AuthProvider';
 import './Navbar.css'
 import Swal from 'sweetalert2';
 import { Fade } from 'react-awesome-reveal';
+import { root } from 'postcss';
 
 
 const Navbar = () => {
@@ -12,6 +13,15 @@ const Navbar = () => {
   const { photoURL, displayName } = user || {};
   console.log(photoURL, displayName);
   console.log(user)
+
+  const handleToggle =()=> {
+  console.log("toggle")
+   const element = document.getElementById("root");
+   console.log(element)
+   element.classList.toggle("dark-mode");
+  }
+
+
 
   const handleLogOut = () => {
     logOut()
@@ -42,12 +52,12 @@ const Navbar = () => {
 
   return (
     <div>
-     
-      <div className="navbar bg-sky-600 text-white">
-       
-        <div className="navbar-start">
+
+      <div className="navbar bg-sky-600 text-white justify-between">
+
+        <div className="justify-start">
           <div className="dropdown">
-            <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
+            <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden ">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 className="h-5 w-5"
@@ -63,7 +73,7 @@ const Navbar = () => {
             </div>
             <ul
               tabIndex={0}
-              className="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow">
+              className="menu menu-sm dropdown-content rounded-box z-[1] mt-3 w-52 p-2 shadow bg-sky-600">
               <NavLink to='/'><li>Home</li></NavLink>
               <NavLink to="/allEquipment"><li>All Sports Equipment</li></NavLink>
               {
@@ -83,26 +93,31 @@ const Navbar = () => {
           <a className="btn btn-ghost text-xl">EquiSports </a>
         </div>
         <Fade cascade damping={0.2}>
-        <div className="navbar-center hidden lg:flex">
-          <ul className="menu menu-horizontal px-1">
-            <NavLink to='/'><li className='mx-5'>Home</li></NavLink>
+          <div className="navbar-center hidden lg:flex ">
 
-            <NavLink to="/allEquipment"><li>All Sports Equipment</li></NavLink>
-            {
-              (user) && <>
-                <NavLink to="/addEquipment" className='lg:mx-5'><li>Add Equipment</li></NavLink>
-              </>
-            }
-            {
-              (user) && <>
-                <NavLink to="/myEquipmentList"><li>My Equipment List</li></NavLink>
-              </>
-            }
-          </ul>
+            <ul className="menu menu-horizontal px-1">
+              <NavLink to='/'><li className='mx-5'>Home</li></NavLink>
 
-        </div>
+              <NavLink to="/allEquipment"><li>All Sports Equipment</li></NavLink>
+              {
+                (user) && <>
+                  <NavLink to="/addEquipment" className='lg:mx-5'><li>Add Equipment</li></NavLink>
+                </>
+              }
+              {
+                (user) && <>
+                  <NavLink to="/myEquipmentList"><li>My Equipment List</li></NavLink>
+                </>
+              }
+             <li className='mx-5'>
+                {/* <button onClick={handleToggle} type="checkbox" className="toggle toggle-info" defaultChecked /> */}
+                <input onClick={handleToggle} type="checkbox" className="toggle toggle-info" defaultChecked />
+               </li>
+            </ul>
+
+          </div>
         </Fade>
-        <div className="navbar-end">
+        <div className="justify-end">
           {
             user ?
               <>
@@ -121,15 +136,15 @@ const Navbar = () => {
               :
 
               <>
-                <NavLink to="/register" className='mx-2 btn btn-outline btn-sm'>Register</NavLink>
-                <NavLink to="/login" className='btn btn-outline btn-sm'>Login</NavLink>
-                
+                <NavLink to="/register" className='mx-2 btn btn-outline btn-sm text-white'>Register</NavLink>
+                <NavLink to="/login" className='btn btn-outline btn-sm text-white'>Login</NavLink>
+
               </>
           }
           {/* <input type="checkbox" value="synthwave" className="toggle theme-controller ml-4"  /> */}
         </div>
       </div>
-     
+
     </div>
   );
 };

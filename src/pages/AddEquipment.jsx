@@ -1,10 +1,15 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { Helmet } from 'react-helmet-async';
 import Swal from 'sweetalert2';
+import { AuthContext } from '../provider/AuthProvider';
+import { Fade } from 'react-awesome-reveal';
 
 const AddEquipment = () => {
+    const { user } = useContext(AuthContext);
+    const { email, displayName } = user || {};
 
     const handleSubmit = e => {
+
         e.preventDefault();
         const form = e.target;
         const photo = form.photoUrl.value;
@@ -13,56 +18,62 @@ const AddEquipment = () => {
         const price = form.price.value;
         const time = form.time.value;
         const stockQuantity = form.stockQuantity.value;
-        const userEmail = form.userEmail.value;
-        const userName = form.userName.value;
         const description = form.description.value;
         const customization = form.customization.value;
         const rating = form.rating.value;
 
-        const newProduct = {photo, itemName, categoryName,price, time, stockQuantity, userEmail, userName, description, customization, rating}
-       
+        const userEmail = email;
+        const userName = displayName;
+
+        const newProduct = {
+            photo, itemName, categoryName, price, time,
+            stockQuantity, userEmail, userName, description, customization, rating
+        }
+
         console.log(newProduct);
-        
+
         fetch("http://localhost:5000/equipments", {
-            method:'POST',
+            method: 'POST',
             headers: {
                 'content-type': 'application/json'
             },
             body: JSON.stringify(newProduct)
         })
-        .then(res => res.json())
-        .then(data => {
-            const insertedId = data.insertedId;
-            if(insertedId){
-                Swal.fire({
-                    title: "Good job!",
-                    text: "You have added new equipment!",
-                    icon: "success"
-                  });
-            }
-            // console.log(insertedId)
-            form.reset();
-    })
+            .then(res => res.json())
+            .then(data => {
+                const insertedId = data.insertedId;
+                if (insertedId) {
+                    Swal.fire({
+                        title: "Good job!",
+                        text: "You have added new equipment!",
+                        icon: "success"
+                    });
+                }
+                // console.log(insertedId)
+                form.reset();
+            })
 
 
 
-      
+
     }
 
 
     return (
         <div>
-             <Helmet> <title>Add Equipment | EquiSports</title></Helmet>
-            <div className="hero bg-base-200">
-                <div className="hero-content flex-col">
+            <Helmet> <title>Add Equipment | EquiSports</title></Helmet>
+            <div className="hero">
+                <div className="hero-content flex-col ">
                     <div className="text-center">
-                        <h1 className="text-xl font-bold">Add Equipment!</h1>
+                       <Fade direction="up">
+                       <h1 className="text-xl font-bold text-blue-400">Add Equipment!</h1>
+                       </Fade>
 
                     </div>
-                    <div className="card bg-base-100 w-full max-w-xl shrink-0 shadow-2xl">
-                        <form className="card-body" onSubmit={handleSubmit}>
+                    <div className="card bg-base-100 w-full max-w-3xl shrink-0 shadow-2xl">
+                        <form className="card-body bg-blue-200 rounded-xl border-8 border-blue-400" onSubmit={handleSubmit}>
                             {/* first row */}
-                            <div className="flex gap-5">
+                            <div className="flex flex-col md:flex-row md:gap-5">
                                 <div className="form-control">
                                     <label className="label">
                                         <span className="label-text">Image</span>
@@ -79,7 +90,7 @@ const AddEquipment = () => {
                             </div>
 
                             {/* second row */}
-                            <div className="flex gap-5">
+                            <div className="flex flex-col md:flex-row md:gap-5">
                                 <div className="form-control">
                                     <label className="label">
                                         <span className="label-text">Category Name</span>
@@ -97,7 +108,7 @@ const AddEquipment = () => {
                             </div>
 
                             {/* third row */}
-                            <div className="flex gap-5">
+                            <div className="flex flex-col md:flex-row md:gap-5">
                                 <div className="form-control">
                                     <label className="label">
                                         <span className="label-text">
@@ -151,12 +162,12 @@ const AddEquipment = () => {
                                         </span>
                                     </label>
                                     <input name='rating'
-                                     type="text" placeholder="Rating" className="input input-bordered" required />
+                                        type="text" placeholder="Rating" className="input input-bordered" required />
                                 </div>
                             </div>
 
                             {/* sixth row */}
-                            <div className="flex gap-5">
+                            {/* <div className="flex flex-col md:flex-row md:gap-5">
                                 <div className="form-control">
                                     <label className="label">
                                         <span className="label-text">User Email</span>
@@ -172,12 +183,12 @@ const AddEquipment = () => {
                                      type="text" placeholder="User Name" className="input input-bordered" required />
 
                                 </div>
-                            </div>
+                            </div> */}
 
 
                             <div className="form-control mt-6">
                                 <input type="submit" value="Add Equipment" className="btn btn-primary" />
-                              
+
                             </div>
                         </form>
                     </div>

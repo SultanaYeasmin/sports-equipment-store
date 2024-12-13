@@ -1,6 +1,7 @@
 import React from 'react';
 import { useLoaderData } from 'react-router-dom';
 import Swal from 'sweetalert2';
+import { Fade } from 'react-awesome-reveal';
 
 const Update = () => {
     const singleEquipmentData = useLoaderData();
@@ -54,15 +55,17 @@ const Update = () => {
     return (
         <div>
             <div className="hero bg-base-200">
-                <div className="hero-content flex-col">
+                <div className="hero-content flex-col text-blue-600">
                     <div className="text-center">
-                        <h1 className="text-xl font-bold">Update Equipment!</h1>
+                    <Fade direction="up">
+                    <h1 className="text-xl font-bold text-blue-800">Update Equipment!</h1>
+                    </Fade>
 
                     </div>
-                    <div className="card bg-base-100 w-full max-w-xl shrink-0 shadow-2xl">
-                        <form className="card-body" onSubmit={handleSubmit}>
+                    <div className="card bg-base-100 w-full max-w-2xl shrink-0 shadow-2xl">
+                        <form className="card-body bg-sky-400 rounded-xl border-2 border-green-700 p-4" onSubmit={handleSubmit}>
                             {/* first row */}
-                            <div className="flex gap-5">
+                            <div className="flex md:gap-5 flex-col md:flex-row">
                                 <div className="form-control">
                                     <label className="label">
                                         <span className="label-text">Image</span>
@@ -79,7 +82,7 @@ const Update = () => {
                             </div>
 
                             {/* second row */}
-                            <div className="flex gap-5">
+                            <div className="flex md:gap-5 flex-col md:flex-row ">
                                 <div className="form-control">
                                     <label className="label">
                                         <span className="label-text">Category Name</span>
@@ -98,7 +101,7 @@ const Update = () => {
                             </div>
 
                             {/* third row */}
-                            <div className="flex gap-5">
+                            <div className="flex md:gap-5 flex-col md:flex-row ">
                                 <div className="form-control">
                                     <label className="label">
                                         <span className="label-text">
@@ -159,7 +162,7 @@ const Update = () => {
                             </div>
 
                             {/* sixth row */}
-                            <div className="flex gap-5">
+                            {/* <div className="flex md:gap-5 flex-col md:flex-row ">
                                 <div className="form-control">
                                     <label className="label">
                                         <span className="label-text">User Email</span>
@@ -175,7 +178,7 @@ const Update = () => {
                                         type="text" placeholder="User Name" className="input input-bordered text-gray-500 text-[10px]" required />
 
                                 </div>
-                            </div>
+                            </div> */}
 
 
                             <div className="form-control mt-6">

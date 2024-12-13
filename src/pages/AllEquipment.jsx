@@ -8,44 +8,44 @@ import { FaSortAmountDownAlt, FaSortAmountUp } from "react-icons/fa";
 const AllEquipment = () => {
     const allEquipments = useLoaderData();
     const [equipments, setEquips] = useState(allEquipments)
-    
+
     console.log(equipments);
 
-    const handleSort = () =>{
-       const sortedData = [...equipments]
-       sortedData.sort(function(a, b){return a.price-b.price});
-       setEquips(sortedData);
+    const handleSort = () => {
+        const sortedData = [...equipments]
+        sortedData.sort(function (a, b) { return a.price - b.price });
+        setEquips(sortedData);
     }
-    const handleSort1 = () =>{
+    const handleSort1 = () => {
         const sortedData = [...equipments];
-       sortedData.sort(function(a, b){return b.price-a.price});
-       setEquips(sortedData);
+        sortedData.sort(function (a, b) { return b.price - a.price });
+        setEquips(sortedData);
     }
 
     return (
-        <div>
+        <div className="container mx-auto px-5">
             <Helmet> <title>All Equipment | EquiSports</title></Helmet>
-            <div className="flex justify-end gap-10">
-            <div className="flex justify-center">
-                <button onClick={handleSort1} className="btn btn-primary mt-10 flex">
-                <FaSortAmountDownAlt />Sort Price (descending)</button>
+            <div className="flex justify-end gap-10 mb-10 px-5">
+                <div className="flex justify-center">
+                    <button onClick={handleSort1} className="btn btn-primary mt-10 flex">
+                        <FaSortAmountDownAlt />Sort Price (descending)</button>
+                </div>
+                <div className="flex justify-center">
+                    <button onClick={handleSort} className="btn btn-primary mt-10 flex">
+                        <FaSortAmountUp />Sort Price (ascending)</button>
+                </div>
             </div>
-            <div className="flex justify-center">
-                <button onClick={handleSort} className="btn btn-primary mt-10 flex">
-                <FaSortAmountUp />Sort Price (ascending)</button>
-            </div>
-            </div>
-            <div className="overflow-x-auto my-20">
+            <div className="overflow-x-auto pb-10">
                 <table className="table table-xs">
                     <thead>
                         <tr>
-                            <th></th>
+                            <th>Sl#</th>
                             <th>Name</th>
-                            <th>Category Name</th>
-                            <th>Sample</th>
-                            <th>Stock Available</th>
+                            <th className="hidden lg:table-cell">Category Name</th>
+                            <th className="hidden lg:table-cell">Sample</th>
+                            <th>Available</th>
                             <th>Price (USD)</th>
-                            <th>Rating</th>
+                            <th className="hidden lg:table-cell">Rating</th>
                             <th>Details</th>
                         </tr>
                     </thead>
@@ -57,11 +57,16 @@ const AllEquipment = () => {
                                 <tr key={equipment._id}>
                                     <th>{idx + 1}</th>
                                     <td>{equipment.itemName}</td>
-                                    <td>{equipment.categoryName}</td>
-                                    <td><img src={equipment.photo} alt="" className="w-10 h-8 rounded-md" /></td>
+                                    <td className="hidden lg:table-cell">{equipment.categoryName}</td>
+                                    <td className="hidden lg:table-cell"><img src={equipment.photo} alt="" className="w-10 h-8 rounded-md" /></td>
                                     <td>{(equipment.stockQuantity > 0) ? "yes" : "no"}</td>
-                                    <td>{equipment.price}</td>
-                                    <td>{equipment.rating}
+
+                                    <td className="">
+                                        {equipment.price}
+                                    </td>
+
+                                     <td className="hidden lg:table-cell">
+                                        {equipment.rating}
 
                                         <div className="rating rating-xs rating-half">
                                             <div className="rating rating-xs rating-half">
@@ -82,11 +87,12 @@ const AllEquipment = () => {
                                                 <input type="radio" name="rating-10" className="mask mask-star-2 mask-half-2 bg-green-500" defaultChecked />
                                             </div>
                                         </div>
-                                    </td>
+                                    </td> 
                                     <td>
                                         <Link to={`/details/${equipment._id}`}>
-                                            <button className="btn text-slate-500 text-xs btn-outline btn-sm">View details</button>
-                                        </Link></td>
+                                            <button className="btn text-slate-500 text-xs btn-outline btn-sm btn-primary">View details</button>
+                                        </Link>
+                                    </td>
                                 </tr>
 
 
