@@ -9,7 +9,7 @@ const AllEquipment = () => {
     const allEquipments = useLoaderData();
     const [equipments, setEquips] = useState(allEquipments)
 
-    console.log(equipments);
+     // console.log(equipments);
 
     const handleSort = () => {
         const sortedData = [...equipments]

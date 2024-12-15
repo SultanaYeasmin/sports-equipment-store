@@ -27,14 +27,14 @@ const Login = () => {
         const password = form.password.value;
 
         const signinUserIntro = { email, password }
-        console.log(signinUserIntro);
+         // console.log(signinUserIntro);
 
         userLogin(email, password)
             .then((userCredential) => {
                 // Signed in 
                 const user = userCredential.user;
                 setUser(user);
-                console.log(user);
+                 // console.log(user);
                 navigate((location?.state) ? "location.state" : "/");
 
                 Swal.fire({
@@ -48,8 +48,8 @@ const Login = () => {
             .catch((error) => {
                 const errorCode = error.code;
                 const errorMessage = error.message;
-                console.log(errorCode);
-                console.log(errorMessage);
+                 // console.log(errorCode);
+                 // console.log(errorMessage);
                 Swal.fire({
 
                     icon: "error",
@@ -66,7 +66,7 @@ const Login = () => {
             .then((result) => {
 
                 const user = result.user;
-                console.log(user)
+                 // console.log(user)
                 setUser(user);
                 Swal.fire({
                     title: "Wow!",
@@ -79,7 +79,7 @@ const Login = () => {
                 const errorCode = error.code;
                 const errorMessage = error.message;
                 // The email of the user's account used.
-                console.log(errorCode, errorMessage)
+                 // console.log(errorCode, errorMessage)
                 Swal.fire({
                     icon: "error",
                     title: "Oops...",

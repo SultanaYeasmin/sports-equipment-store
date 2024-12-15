@@ -14,13 +14,13 @@ const Home = () => {
         <div className='container mx-auto'>
           
             <Banner></Banner>
-            <Fade direction='down'>
+            <Fade direction='down' triggerOnce={true}>
 
             <p className='text-2xl text-center font-extrabold mt-20'>
                 Our Products
             </p>
             </Fade>
-            <Fade direction='up'>
+            <Fade direction='up' triggerOnce={true}>
             <p className='text-base text-center font-normal mb-10'>
                 Buy a wide range of sports items from EquiSports!
             </p>

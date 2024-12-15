@@ -10,7 +10,7 @@ const Update = () => {
     const { email, displayName } = user || {};
 
     const singleEquipmentData = useLoaderData();
-    console.log(singleEquipmentData)
+     // console.log(singleEquipmentData)
     const {_id, photo, itemName, categoryName, description, price, rating, customization, time, stockQuantity, userEmail, userName } = singleEquipmentData;
 
 
@@ -30,9 +30,9 @@ const Update = () => {
         const rating = form.rating.value;
         const updatedProduct = {photo, itemName, categoryName,price, time, stockQuantity, userEmail, userName, description, customization, rating}
        
-        console.log(updatedProduct);
+         // console.log(updatedProduct);
         
-        fetch(`http://localhost:5000/equipments/${_id}`, {
+        fetch(`https://sports-store-server.vercel.app/equipments/${_id}`, {
             method:'PUT',
             headers: {
                 'content-type': 'application/json'
@@ -49,7 +49,7 @@ const Update = () => {
                     icon: "success"
                   });
             }
-            // console.log(insertedId)
+            //  // console.log(insertedId)
             form.reset();
     })
 

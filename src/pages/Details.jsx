@@ -4,7 +4,7 @@ import { useLoaderData } from 'react-router-dom';
 
 const Details = () => {
     const singleEquipmentData = useLoaderData();
-    console.log(singleEquipmentData)
+     // console.log(singleEquipmentData)
     const { photo, itemName, categoryName, description, price, rating, customization, time, stockQuantity, userEmail, userName } = singleEquipmentData;
     return (
         <div className='py-3'>

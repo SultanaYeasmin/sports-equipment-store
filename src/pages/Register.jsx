@@ -22,7 +22,7 @@ const Register = () => {
         const photoURL = form.photoURL.value;
         const password = form.password.value;
         const newUser = { name, email, photoURL };
-        console.log(newUser)
+         // console.log(newUser)
        
 
         const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z]).{6,}$/;
@@ -52,10 +52,10 @@ const Register = () => {
                         navigate("/");
                     }).catch((errorU) => {
                         // An error occurred
-                        // console.log(errorU)
+                        //  // console.log(errorU)
                     });
             //     const newUser = { name, email, photoURL }
-            // fetch('http://localhost:5000/users',{
+            // fetch('https://sports-store-server.vercel.app/users',{
             //     method: 'POST',
             //     headers: {
             //         'content-type': 'application/json'
@@ -77,7 +77,7 @@ const Register = () => {
             .catch((error) => {
                 const errorCode = error.code;
                 const errorMessage = error.message;
-                console.log(errorCode, errorMessage);
+                 // console.log(errorCode, errorMessage);
 
             });
     }

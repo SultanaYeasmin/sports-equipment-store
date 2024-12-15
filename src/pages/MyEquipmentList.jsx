@@ -9,7 +9,7 @@ const MyEquipmentList = () => {
     const items = useLoaderData();
     const [allItems, setAllItems] = useState(items);
     const { user } = useContext(AuthContext);
-    console.log(user);
+     // console.log(user);
     const { photoURL, displayName, email } = user || {};
 
 

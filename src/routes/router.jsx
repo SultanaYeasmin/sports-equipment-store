@@ -21,7 +21,7 @@ const router = createBrowserRouter([
       {
         path: '/',
         element: <Home></Home>,
-        loader: () => fetch('http://localhost:5000/equipments')
+        loader: () => fetch('https://sports-store-server.vercel.app/equipments')
       },
       {
         path: '/login',
@@ -39,25 +39,25 @@ const router = createBrowserRouter([
       {
         path: '/allEquipment',
         element: <AllEquipment />,
-        loader: () => fetch('http://localhost:5000/equipments')
+        loader: () => fetch('https://sports-store-server.vercel.app/equipments')
       },
       {
         path: '/update/:id',
         element:<PrivateRoute><Update /></PrivateRoute>,
         
-        loader: ({ params }) => fetch(`http://localhost:5000/equipments/${params.id}`)
+        loader: ({ params }) => fetch(`https://sports-store-server.vercel.app/equipments/${params.id}`)
       },
 
       {
         path: '/details/:id',
        
         element:<PrivateRoute><Details/></PrivateRoute>,
-        loader: ({ params }) => fetch(`http://localhost:5000/equipments/${params.id}`)
+        loader: ({ params }) => fetch(`https://sports-store-server.vercel.app/equipments/${params.id}`)
       },
       {
         path: '/myEquipmentList',
         element: <PrivateRoute><MyEquipmentList/></PrivateRoute>,
-        loader: () => fetch('http://localhost:5000/equipments')
+        loader: () => fetch('https://sports-store-server.vercel.app/equipments')
       },
 
     ]

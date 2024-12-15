@@ -30,9 +30,9 @@ const AddEquipment = () => {
             stockQuantity, userEmail, userName, description, customization, rating
         }
 
-        console.log(newProduct);
+         // console.log(newProduct);
 
-        fetch("http://localhost:5000/equipments", {
+        fetch("https://sports-store-server.vercel.app/equipments", {
             method: 'POST',
             headers: {
                 'content-type': 'application/json'
@@ -49,7 +49,7 @@ const AddEquipment = () => {
                         icon: "success"
                     });
                 }
-                // console.log(insertedId)
+                //  // console.log(insertedId)
                 form.reset();
             })
 

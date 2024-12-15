@@ -26,15 +26,15 @@ const Navbar = () => {
   }, [theme])
 
   const { logOut, user } = useContext(AuthContext);
-  console.log(user)
+   // console.log(user)
   const { photoURL, displayName } = user || {};
-  console.log(photoURL, displayName);
-  console.log(user)
+   // console.log(photoURL, displayName);
+   // console.log(user)
 
   const handleToggle = () => {
-    console.log("toggle")
+     // console.log("toggle")
     const element = document.getElementById("root");
-    console.log(element)
+     // console.log(element)
     element.classList.toggle("dark-mode");
   }
 
@@ -44,7 +44,7 @@ const Navbar = () => {
     logOut()
       .then(() => {
 
-        console.log("Sign-out successful.")
+         // console.log("Sign-out successful.")
         Swal.fire({
           title: "Wow!",
           text: "Sign-out successful!",
@@ -55,7 +55,7 @@ const Navbar = () => {
 
       .catch((error) => {
         // An error happened.
-        console.log(" not successful.")
+         // console.log(" not successful.")
         Swal.fire({
           title: "oops!",
           text: "not successful!",
